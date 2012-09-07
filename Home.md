@@ -1,6 +1,3 @@
-Hamlet Wiki
-===========
-
 This is a Java package aimed at providing a general means of
 creating simulators for models in theoretical population
 genetics.  Specifically, it is aimed at modelling the
