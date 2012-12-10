@@ -18,3 +18,5 @@ Fundamentally, Hamlet deals with groups of populations it refers to as populatio
 
 Reactions and Reaction Groups
 -----------------------------
+
+Just as populations are bundled into types, so reactions---the individual components of the stochastic models we consider---are brought together into reaction _groups_.  Each reaction group has a unique name and may contain one or more individual reactions.
