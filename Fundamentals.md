@@ -7,14 +7,14 @@ The first stage in using Hamlet is therefore to write down the master equation d
 
 X -> 2X
 
-This reaction should be read just as in basic Chemistry, with the elements on the left denoting "reactant" individuals taking part in the reaction, and those on the left denoting "product" individuals resulting from the reaction.  The overall effect of this reaction is an increase in the total number of X individuals by 1. In combination with a rate constant R which governs the average number of times this reaction will occur per reactant per unit time, this completely specifies the stochastic process.
+This reaction should be read just as in basic Chemistry, with the elements on the left denoting _reactant_ individuals taking part in the reaction, and those on the left denoting _product_ individuals resulting from the reaction.  The overall effect of this reaction is an increase in the total number of X individuals by 1. In combination with a rate constant R which governs the average number of times this reaction will occur per reactant per unit time, this completely specifies the stochastic process.
 
 Populations and Population Types
 --------------------------------
 
-In Hamlet, a population refers to a group of indistinguishable individuals whose state at a particular time is to be recorded as a single integer specifying the total number of those individuals.  At the most basic level, this is all you need to know.  However, if you're ever going to be considering models involving more than a very small handful of such populations, please continue reading.
+In Hamlet, a _population_ refers to a group of indistinguishable individuals whose state at a particular time is to be recorded as a single integer specifying the total number of those individuals.  At the most basic level, this is all you need to know.  However, if you're ever going to be considering models involving more than a very small handful of such populations, please continue reading.
 
-Fundamentally, Hamlet deals with groups of populations it refers to as population _types_. Each type is associated with a unique name.  This name can be any single-word string, but by convention is usually a single capital letter. Each population type can be associated with an arbitrary number of actual populations.  These can be thought of as sub-populations or demes.  Hamlet allows these populations to be arranged in an n-dimensional array.  A population type is completely specified by both its name and the dimension of the array of populations it contains.  The featureless (or "scalar") population referred to in the previous paragraph is simply a population type containing a single deme.
+Fundamentally, Hamlet deals with groups of populations it refers to as _population types_. Each type is associated with a unique name.  This name can be any single-word string, but by convention is usually a single capital letter. Each population type can be associated with an arbitrary number of actual populations.  These can be thought of as sub-populations or demes.  Hamlet allows these populations to be arranged in an n-dimensional array.  A population type is completely specified by both its name and the dimension of the array of populations it contains.  The featureless (or "scalar") population referred to in the previous paragraph is simply a population type containing a single deme.
 
 Reactions and Reaction Groups
 -----------------------------
