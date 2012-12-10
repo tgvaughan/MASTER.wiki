@@ -1,1 +1,10 @@
-This Wiki will eventually contain the complete documentation for the Hamlet simulation system.
+Basic concepts
+--------------
+
+At its heart, Hamlet provides a Monte Carlo solution to a particular kind of birth-death master equation known as the Chemical (or Combinatoric) Master Equation (CME).  This is simply the equation of motion for the probability distribution over the possible population-size states of a system of many interacting sub-populations of particles (animals, or viruses).  The Monte Carlo solution is obtained by "simulating"  population size histories: that is, drawing samples from the probability distribution over all possible such histories.  These samples may be interesting in their own right, or you may be interested in estimating means and variances (etc.) of the true probability distribution, in which case you'll want to generate many such simulations.
+
+The first stage in using Hamlet is therefore to write down the master equation describing the dynamics of the system you're keen to simulate.  This isn't as hard as it sounds!  There is a one-to-one mapping between the CME and a set of "reactions" describing the possible interactions allowed in the model.  For example, suppose you are interested in a single population containing a population of individuals of some type X.  An asexual reproduction resulting in the duplication of an individual could then be expressed as the reaction
+
+X -> 2X
+
+This reaction should be read just as in basic Chemistry, with the elements on the left denoting "reactant" individuals taking part in the reaction, and those on the left denoting "product" individuals resulting from the reaction.  The overall effect of this reaction is an increase in the total number of X individuals by 1. In combination with a rate constant R which governs the average number of times this reaction will occur per reactant per unit time, this completely specifies the stochastic process.
