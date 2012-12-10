@@ -14,4 +14,4 @@ Populations and Population Types
 
 In Hamlet, a population refers to a group of indistinguishable individuals whose state at a particular time is to be recorded as a single integer specifying the total number of those individuals.  At the most basic level, this is all you need to know.  However, if you're ever going to be considering models involving more than a very small handful of such populations, please continue reading.
 
-Fundamentally, Hamlet deals with groups of populations it refers to as population _types_. Each type is associated with a unique name.  By convention, this name is usually a single capital letter.
+Fundamentally, Hamlet deals with groups of populations it refers to as population _types_. Each type is associated with a unique name.  This name can be any single-word string, but by convention is usually a single capital letter.
