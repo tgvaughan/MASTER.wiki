@@ -22,3 +22,10 @@ Reactions and Reaction Groups
 Just as populations are bundled into types, so reactions---the individual components of the stochastic models we consider---are brought together into reaction _groups_.  Each reaction group has a unique name and may contain one or more individual reactions.  The point of this is to allow large numbers of very similar reactions such as migrations between individual demes to be logically grouped together so as to make the model specification more readable.
 
 Just as for Populations, it is possible to specify a single named "reaction", although internally it is represented by a reaction group containing only that reaction.
+
+Moments and Moment Groups
+-------------------------
+
+In many instances, the goal of stochastic simulation is not to produce representative population size histories, but to estimate moments of the population sizes such as the means, variances and covariances.  Unlike individual trajectories, these are quantities which can be directly compared with experimental data.
+
+Hamlet allows one to estimate the mean and variance of any product of population sizes.  Sums of these products can also be estimated.  A single product is referred to as a _moment_.  A collection of these can be grouped together into a _moment group_. Elements of a group can be estimated and recorded independently, or summed together.
