@@ -14,4 +14,7 @@ Populations and Population Types
 
 In Hamlet, a population refers to a group of indistinguishable individuals whose state at a particular time is to be recorded as a single integer specifying the total number of those individuals.  At the most basic level, this is all you need to know.  However, if you're ever going to be considering models involving more than a very small handful of such populations, please continue reading.
 
-Fundamentally, Hamlet deals with groups of populations it refers to as population _types_. Each type is associated with a unique name.  This name can be any single-word string, but by convention is usually a single capital letter.
+Fundamentally, Hamlet deals with groups of populations it refers to as population _types_. Each type is associated with a unique name.  This name can be any single-word string, but by convention is usually a single capital letter. Each population type can be associated with an arbitrary number of actual populations.  These can be thought of as sub-populations or demes.  Hamlet allows these populations to be arranged in an n-dimensional array.  A population type is completely specified by both its name and the dimension of the array of populations it contains.  The featureless (or "scalar") population referred to in the previous paragraph is simply a population type containing a single deme.
+
+Reactions and Reaction Groups
+-----------------------------
