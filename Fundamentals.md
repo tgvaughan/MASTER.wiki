@@ -19,9 +19,9 @@ Fundamentally, Hamlet deals with groups of populations it refers to as _populati
 Reactions and Reaction Groups
 -----------------------------
 
-Just as populations are bundled into types, so reactions---the individual components of the stochastic models we consider---are brought together into reaction _groups_.  Each reaction group has a unique name and may contain one or more individual reactions.  The point of this is to allow large numbers of very similar reactions such as migrations between individual demes to be logically grouped together so as to make the model specification more readable.
+Just as populations are bundled into types, so reactions---the individual components of the stochastic models we consider---are brought together into _reaction groups_.  Each reaction group has a unique name and may contain one or more individual reactions.  The point of this is to allow large numbers of very similar reactions such as migrations between individual demes to be logically grouped together so as to make the model specification more readable.
 
-Just as for Populations, it is possible to specify a single named "reaction", although internally it is represented by a reaction group containing only that reaction.
+Just as for populations, it is possible to specify a single named _reaction_, although internally it is represented by a reaction group containing only that reaction.
 
 Moments and Moment Groups
 -------------------------
