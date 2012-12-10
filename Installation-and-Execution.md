@@ -3,6 +3,21 @@ Before attempting to install Hamlet, ensure you have version 1.6 or later of the
 Linux
 -----
 
+1. Change into the directory containing the expanded archive.
+
+2. Ensure the bash script hamlet_linux.sh is executable by invoking
+chmod a+x hamlet_linux.sh
+
+3. Create a symbolic link to this script from a sensible location in your path.  For example, a popular location is /usr/local/bin in which case you'd use
+ln -s hamlet_linux.sh /usr/local/bin/hamlet
+
+Hamlet can then be invoked from the command line as
+
+hamlet [XML file]
+
+OS-agnostic
+-----------
+
 Running Hamlet from Linux simply involves invoking the Java virtual machine with the following command
 
 java -jar Hamlet.jar [Hamlet XML file]
