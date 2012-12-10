@@ -1,1 +1,1 @@
-This tutorial demonstrates how Hamlet can be used to draw trees from backward-time processes such as the coalescent or structured coalescent.
+This tutorial walks through the creation of a Hamlet XML file for generating a simulated phylogenetic tree under the stochastic logistic model introduced in the first tutorial.
