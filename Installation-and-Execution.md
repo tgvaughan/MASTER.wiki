@@ -6,14 +6,14 @@ GNU/Linux
 1. Change into the directory containing the expanded archive.
 
 2. Ensure the bash script hamlet_linux.sh is executable by invoking
-chmod a+x hamlet_linux.sh
+`chmod a+x hamlet_linux.sh`
 
 3. Create a symbolic link to this script from a sensible location in your path.  For example, a popular location is /usr/local/bin in which case you'd use
-ln -s hamlet_linux.sh /usr/local/bin/hamlet
+`ln -s hamlet_linux.sh /usr/local/bin/hamlet`
 
 Hamlet can then be invoked from the command line as
 
-hamlet [XML file]
+`hamlet [XML file]`
 
 OS X
 ----
@@ -30,6 +30,6 @@ OS-agnostic
 
 You should be able to run Hamlet regardless of the operating system you're running by directly invoking the Java virtual machine with the following command:
 
-java -jar Hamlet.jar [Hamlet XML file]
+`java -jar Hamlet.jar [Hamlet XML file]`
 
 If no XML file is supplied, a dialog box will be displayed allowing you to select one.
