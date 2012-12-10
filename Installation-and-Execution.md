@@ -23,7 +23,7 @@ Follow the instructions as for GNU/Linux above.  Additionally, you may be able t
 Windows
 -------
 
-Currently the only execution option
+The best way to run Hamlet under windows is to follow the OS-agnostic directions below.  Additionally, it may be possible to double-click on the Hamlet.jar file as for OS X.  Additional execution options will be made available in the near future.
 
 OS-agnostic
 -----------
