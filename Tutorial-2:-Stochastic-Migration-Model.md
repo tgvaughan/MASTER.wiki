@@ -1,0 +1,1 @@
+This tutorial walks through the creation of a second Hamlet XML file, this time focusing on models involving structured populations.
