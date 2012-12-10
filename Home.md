@@ -8,3 +8,8 @@ The first stage in using Hamlet is therefore to write down the master equation d
 X -> 2X
 
 This reaction should be read just as in basic Chemistry, with the elements on the left denoting "reactant" individuals taking part in the reaction, and those on the left denoting "product" individuals resulting from the reaction.  The overall effect of this reaction is an increase in the total number of X individuals by 1. In combination with a rate constant R which governs the average number of times this reaction will occur per reactant per unit time, this completely specifies the stochastic process.
+
+Populations and Population Types
+--------------------------------
+
+In Hamlet, a population refers to a group of indistinguishable individuals whose state at a particular time is to be recorded as a single integer specifying the total number of those individuals.
