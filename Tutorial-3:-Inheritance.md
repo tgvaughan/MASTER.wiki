@@ -1,1 +1,1 @@
-This tutorial walks through the creation of a Hamlet XML file for generating a simulated phylogenetic tree under the model introduced in Tutorial 1.
+This tutorial walks through the creation of a Hamlet XML file for generating a simulated phylogenetic tree under the stochastic logistic model introduced in the first tutorial.
