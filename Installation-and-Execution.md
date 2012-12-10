@@ -12,7 +12,6 @@ GNU/Linux
 `ln -s hamlet_linux.sh /usr/local/bin/hamlet`
 
 Hamlet can then be invoked from the command line as
-
 `hamlet [XML file]`
 
 OS X
