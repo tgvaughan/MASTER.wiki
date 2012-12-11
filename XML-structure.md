@@ -1,0 +1,1 @@
+Hamlet inherits its XML format from [BEAST 2](http://code.google.com/p/beast2/).  Every Hamlet XML file must therefore begin with `<beast version='2.0' namespace='beast.core.parameter:hamlet.beast'>` and end with the closing element tag `</beast>`.
