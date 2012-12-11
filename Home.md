@@ -1,7 +1,8 @@
-This wiki constitutes the primary documentation available for the Hamlet stochastic simulation system.  It contains information on the following general topics:
+This wiki constitutes the primary documentation available for the Hamlet stochastic simulation system.  It contains information on the following topics:
 
 * [[Fundamentals]]
 * [[Installation and Execution]]
+* [[XML structure]]
 
 Additionally, the following set of tutorials should take you from an absolute novice to near-complete familiarity with Hamlet's capabilities.
 
