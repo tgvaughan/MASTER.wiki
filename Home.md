@@ -1,4 +1,4 @@
-This wiki constitutes the primary documentation available for the MASTER stochastic simulation system.  It contains information on the following topics:
+This wiki constitutes the primary documentation available for the MASTER stochastic simulation system, which can be obtained from the project webpage at http://tgvaughan.github.com/MASTER.  It contains information on the following topics:
 
 * [[Fundamentals]]: Introduces some of the fundamental aims and design considerations which should make using MASTER easier.
 * [[Input file structure|XML Structure]]: In-depth documentation of MASTER simulation specification files. (Work in progress.)
