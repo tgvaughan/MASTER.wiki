@@ -12,7 +12,7 @@ A `Trajectory` simulation is the basic type of simulation that MASTER can handle
 
       <!-- Initial State -->
 
-      <!-- End conditions-->
+      <!-- Population End Conditions-->
 
       <!-- Outputs-->
 
@@ -25,5 +25,12 @@ The `nSamples` attribute sets a fixed number of evenly spaced population size sa
 If provided, the values of the `seed` attribute is used to initialize the random number generator.  If this is absent, a random seed is selected.
 
 The `verbosity` attribute determines the amount of descriptive output to send to the screen during the simulation, on a scale of 0-3 where 0 means no output causes a maximum amount of output to be displayed.
+
+The following elements are described in detail on their own pages:
+* [[Stepper]]
+* [[Model]]
+* [[Initial State]]
+* [[Population End conditions]]
+* [[Outputs]]
 
 Note that only the model and initial state are absolutely mandatory - all other elements and attributes are optional.  However, certain combinations of elements and attributes do not make sense.  In particular, an error will be raised if `simulationTime` is unspecified and no end conditions are included, as this will result in an unending calculation.  Additionally, while it is possible to specify no output elements, there is no point to performing the calculation if at least one is not included.
