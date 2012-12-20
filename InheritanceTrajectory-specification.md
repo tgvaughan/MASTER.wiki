@@ -8,7 +8,7 @@ An `InheritanceTrajectory` simulation is similar to a `Trajectory` simulation, b
          seed="INTEGER"
          verbosity="INTEGER">
 
-      <!-- Stochastic Model -->
+      <!-- Inheritance Model -->
 
       <!-- Initial State -->
 
