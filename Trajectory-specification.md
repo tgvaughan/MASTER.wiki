@@ -22,7 +22,7 @@ The `simulationTime` attribute specifies the length of time the simulation is ru
 
 The `nSamples` attribute sets a fixed number of evenly spaced population size samples to record.  If this is left unspecified, the number of samples will depend on the particular "stepper" algorithm used to stochastically increment the state.  (The default is Gillespie's stochastic simulation algorithm, in which case the population sizes are recorded following every reaction event.)
 
-If provided, the values of the `seed` attribute is used to initialize the random number generator.  If this is absent, a random seed is selected.
+If provided, the values of the `seed` attribute is used to initialize the random number generator.  If this is absent, a different seed is selected every time the simulation is run.
 
 The `verbosity` attribute determines the amount of descriptive output to send to the screen during the simulation, on a scale of 0-3 where 0 means no output causes a maximum amount of output to be displayed.
 
