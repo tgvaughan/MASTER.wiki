@@ -1,0 +1,19 @@
+The `<reaction>` element is defined in the following way:
+
+    <reaction spec='Reaction' reactionName='STRING' rate='DOUBLE'>
+      <!-- Reaction String -->
+    </reaction>
+
+The optional `reactionName` attribute can be used to specify a unique identifying name of the reaction.  The `rate` attribute specifies the rate at which the reaction will occur, per individual reactant configuration.  (If a reaction requiring two individual members of a population of size 10 has a rate of 0.1, the overall _propensity_ of that reaction will be 0.1*10*(10-1)=9 per unit time.)
+
+The value of the element contains the "reaction string" which is a human-readable description of the reactant and product individuals involved in the reaction. It is an ASCII representation of a simple chemical reaction, and takes the form
+
+    REACTANT [ + REACTANT [ + ... ] ] -> PRODUCT [ + PRODUCT [ + ... ] ]
+
+where REACTANT and PRODUCT specify individuals involved in the reaction.  For the sake of the kinds of birth-death processes we deal with here, only the population that these individuals belongs to matters.  This is specified using the following format:
+
+    TYPE[loc]
+
+where TYPE is the unique name given to the population type and `[loc]' is the specific location of the population within that type, given as a list of integers.  For example, in the case of a population type named "X" defined using the attribute `dim="2 2"` a sensible REACTANT or PRODUCT would be "X[1,0]".
+
+In the case that the population type has only a single population, the square brackets can be omitted.  Also, if two or more members of a population exists on the same side of the `->`, they can be collapsed together by prefixing the population type name with an integer representing the number of times that the individual occurs.
