@@ -1,1 +1,0 @@
-For `InheritanceTrajectory` and `InheritanceEnsemble` simulation types, the `<model>` element has a slightly different form compared with that of the non-inheritance simulation types.  Its general structure is as follows:
