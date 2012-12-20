@@ -29,7 +29,7 @@ The `verbosity` attribute determines the amount of descriptive output to send to
 The following elements are described in detail on their own pages:
 * [[Stepper|stepper]]
 * [[Model|model]]
-* [[Initial State]]
+* [[Initial State|initialState]]
 * [[Population End conditions]]
 * [[Outputs]]
 
