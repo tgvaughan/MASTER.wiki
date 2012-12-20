@@ -1,4 +1,4 @@
-Just as for non-inheritance models, the inheritance model `<reactionGroup>` element allows a number of inheritance [[reaction (inheritance)|reaction]] elements to be grouped together.  It has the following structure:
+Just as for non-inheritance models, the inheritance model `<reactionGroup>` element allows a number of inheritance [[reaction|reaction (inheritance)]] elements to be grouped together.  It has the following structure:
 
     <reactionGroup spec='InheritanceReactionGroup'
                    reactionGroupName='STRING'
