@@ -15,6 +15,8 @@ The `InheritanceEnsemble` simulation is a trivial extension to the [[Inheritance
 
       <!-- Population End Conditions-->
 
+      <!-- Lineage End Conditions -->
+
       <!-- Outputs-->
 
     </run>
