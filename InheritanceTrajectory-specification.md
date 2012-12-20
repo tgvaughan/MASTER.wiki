@@ -14,6 +14,8 @@ An `InheritanceTrajectory` simulation is similar to a `Trajectory` simulation, b
 
       <!-- Population End Conditions-->
 
+      <!-- Lineage End Conditions -->
+
       <!-- Outputs-->
 
     </run>
