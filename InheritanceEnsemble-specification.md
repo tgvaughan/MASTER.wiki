@@ -9,7 +9,7 @@ The `InheritanceEnsemble` simulation is a trivial extension to the [[Inheritance
          seed="INTEGER"
          verbosity="INTEGER">
 
-      <!-- Stochastic Model -->
+      <!-- Inheritance Model -->
 
       <!-- Initial State -->
 
