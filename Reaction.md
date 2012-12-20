@@ -14,6 +14,6 @@ where REACTANT and PRODUCT specify individuals involved in the reaction.  For th
 
     TYPE[loc]
 
-where TYPE is the unique name given to the population type and `[loc]' is the specific location of the population within that type, given as a list of integers.  For example, in the case of a population type named "X" defined using the attribute `dim="2 2"` a sensible REACTANT or PRODUCT would be "X[1,0]".
+where TYPE is the unique name given to the population type and `[loc]` is the specific location of the population within that type, given as a list of integers.  For example, in the case of a population type named "X" defined using the attribute `dim="2 2"` a sensible REACTANT or PRODUCT would be "X[1,0]".
 
 In the case that the population type has only a single population, the square brackets can be omitted.  Also, if two or more members of a population exists on the same side of the `->`, they can be collapsed together by prefixing the population type name with an integer representing the number of times that the individual occurs.
