@@ -1,3 +1,11 @@
+# Stochastic Logistic Model Simulation
+
+In this first tutorial, we will demonstrate a very basic use of MASTER by
+using it to generate a simulated population history under a stochastic version
+of the logistic model.
+
+![birth](http://latex.codecogs.com/gif.latex?X%20%5Coverset%7B%5Clambda%7D%7B%5Clongrightarrow%7D%202X)
+
 ```xml
 <!-- Single stochastic logistic model population size trajectory.  -->
 
