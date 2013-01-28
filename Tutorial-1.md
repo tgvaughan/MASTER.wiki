@@ -71,6 +71,7 @@ The final component of our input file is involved in determining what MASTER doe
 ```
 which tells MASTER that the output should be written in JSON format to the file `StochasticLogistic_out.json`.
 
+---
 Bringing all of these elements together, we have the final MASTER input file specifying the required calculation:
 ```xml
 <beast version='2.0' namespace='master.beast:beast.core.parameter'>
@@ -98,5 +99,7 @@ Bringing all of these elements together, we have the final MASTER input file spe
 ```
 
 # Running MASTER
+
+The XML above should be saved in a file named something sensible such as `StochasticLogistic.xml`.  The specifics of how MASTER is executed will depend on your operating system and are described on the main page.  Once this process is complete, however, the result will be the same - a file named `StochasticLogistic_out.json` containing the results of the simulation will appear ready for additional processing or visualization.
 
 # Output file interpretation
