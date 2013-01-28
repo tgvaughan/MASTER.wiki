@@ -1,5 +1,6 @@
 The `Ensemble` simulation specifies a number of `Trajectory` simulations under the same model.  At the outermost level, it is defined using the following `<run>` element:
 
+```xml
     <run spec='Ensemble'
          nTraj="INTEGER"
          simulationTime="DOUBLE"
@@ -18,6 +19,7 @@ The `Ensemble` simulation specifies a number of `Trajectory` simulations under t
       <!-- Outputs-->
 
     </run>
+```
 
 The `nTraj` attribute specifies the total number of trajectories that should be calculated.  Note that trajectories rejected due to a rejection end condition do not count toward the total number.
 
