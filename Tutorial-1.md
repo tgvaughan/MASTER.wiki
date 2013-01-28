@@ -5,6 +5,7 @@ using it to generate a simulated population history under a stochastic version
 of the logistic model.
 
 ![birth](http://latex.codecogs.com/gif.latex?X%20%5Coverset%7B%5Clambda%7D%7B%5Clongrightarrow%7D%202X)
+
 ![death](http://latex.codecogs.com/gif.latex?2X%20%5Coverset%7B%5Cgamma%7D%7B%5Clongrightarrow%7D%20X)
 
 ```xml
