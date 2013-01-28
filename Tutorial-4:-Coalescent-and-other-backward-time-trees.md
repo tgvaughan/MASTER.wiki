@@ -1,1 +1,0 @@
-This tutorial demonstrates how Hamlet can be used to draw trees from backward-time processes such as the coalescent or structured coalescent.
