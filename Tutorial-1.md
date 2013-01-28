@@ -15,6 +15,8 @@ population size n(t) obeys the logistic growth equation:
 
 ![deterministic](http://latex.codecogs.com/gif.latex?%5Cfrac%7Bdn%7D%7Bdt%7D%20%3D%20%5Clambda%20n%5Cleft%281-%5Cfrac%7Bn%7D%7B%5Clambda/%5Cgamma%7D%5Cright%29)
 
+We thus expect the population size of the stochastic model to stabilize near the deterministic carrying capacity ![n_c=lambda/gamma](http://latex.codecogs.com/gif.latex?n_c%3D%5Clambda/%5Cgamma) for any initial population size >= 1.
+
 # Input file specification
 
 We will now piece together a MASTER input file describing the model and other information needed to generate the simulated population size history.  Firstly, we open a blank text file in a text editor.  We then enter the following XML element which serves to (a) notify the program that this is a valid input file and (b) specify the locations of the BEAST plugins constituting MASTER.  (This element must exist in every MASTER input file.)
