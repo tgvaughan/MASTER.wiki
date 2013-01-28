@@ -65,6 +65,13 @@ An equally important ingredient in specifying the details of the simulation is t
 
 Note that populations not explicitly set to an initial value will be implicitly assumed to have an initial value of zero.
 
+The final component of our input file is involved in determining what MASTER does with the simulated history it generates.  This is achieved through the use of the following `<output>` element:
+```xml
+<output spec='JsonOutput' fileName='StochasticLogistic_out.json'/>
+```
+which tells MASTER that the output should be written in JSON format to the file `StochasticLogistic_out.json`.
+
+Bringing all of these elements together, we have the final MASTER input file specifying the required calculation:
 ```xml
 <beast version='2.0' namespace='master.beast:beast.core.parameter'>
     <run spec='Trajectory'
@@ -89,5 +96,7 @@ Note that populations not explicitly set to an initial value will be implicitly 
     </run>
 </beast>
 ```
+
+# Running MASTER
 
 # Output file interpretation
