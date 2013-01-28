@@ -118,15 +118,22 @@ Once this command is entered, a dialog box may appear asking the user to select 
 > library(rjson)
 ```
 
+Once rjson is installed and loaded, we need to ensure that R's working directory matches the location of the MASTER output file.  This is done using the following `setwd` command, with '/path/to/input/' replaced by the absolute path of the directory containing the output file.
 ```r
 > setwd('/path/to/output/')
 ```
 
+To actually load the file, we use the `fromJSON` function.  Note that the file name must be given as a named argument.  (If this name is omitted, the function will attempt to parse the file name itself as a JSON string.)  The following command loads the simulation output and stores it in in the variable `df`.
 ```r
 > df <- fromJSON(file='StochasticLogistic_out.json')
+```
+
+Once loaded, we can interrogate the data variable using the `names` function:
+```r
 > names(df)
 [1] "t"   "sim" "X"  
 ```
+Here we see that 
 
 ```r
 > plot(df$t, df$X[[1]], 's', col='blue', xlab='Time', ylab='Population size')
