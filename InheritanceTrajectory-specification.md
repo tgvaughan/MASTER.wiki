@@ -1,5 +1,6 @@
 An `InheritanceTrajectory` simulation is similar to a `Trajectory` simulation, but along with the population sizes simulates the development of a network of inheritance relationships between individual members of those populations.  At the outermost level, it is defined using the following `<run>` element:
 
+```xml
     <run spec='InheritanceTrajectory'
          simulationTime="DOUBLE"
          samplePopulationSizes="BOOLEAN"
@@ -19,6 +20,7 @@ An `InheritanceTrajectory` simulation is similar to a `Trajectory` simulation, b
       <!-- Outputs-->
 
     </run>
+```
 
 The `simulationTime` attribute specifies the length of time the simulation is run for.  This becomes a _maximum_ time when other explicit end conditions are included.
 
