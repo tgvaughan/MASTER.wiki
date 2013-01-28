@@ -107,12 +107,13 @@ Bringing all of these elements together, we have the final MASTER input file spe
 
 The XML above should be saved in a file named something sensible such as `StochasticLogistic.xml`.  The specifics of how MASTER is executed will depend on your operating system and are described on the main page.  Once this process is complete, however, the result will be the same - a file named `StochasticLogistic_out.json` containing the results of the simulation will appear ready for additional processing or visualization.
 
-# Output file processing using R
+# Output visualization using R
 
+Loading the simulated history into R requires use of the rjson package which is available from [CRAN](http://cran.r-project.org/web/packages/rjson/index.html).  This can be installed directly from within R by issuing the following command at the prompt:
 ```r
 > install.packages('rjson')
 ```
-
+Once this command is entered, a dialog box may appear asking the user to select from one of the available mirrors.  After doing this, rjson will be automatically downloaded and installed.  It must then be loaded using the following command:
 ```r
 > library(rjson)
 ```
