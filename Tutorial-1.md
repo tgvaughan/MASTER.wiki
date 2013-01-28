@@ -2,22 +2,49 @@
 
 In this first tutorial, we will demonstrate a very basic use of MASTER by
 using it to generate a simulated population history under a stochastic version
-of the logistic model.
+of the logistic model.  Specifically, this model involves a population
+of individuals of a single type X evolving under the continuous time birth-death
+process described by the following pair of reactions:
 
 ![birth](http://latex.codecogs.com/gif.latex?X%20%5Coverset%7B%5Clambda%7D%7B%5Clongrightarrow%7D%202X)
 
 ![death](http://latex.codecogs.com/gif.latex?2X%20%5Coverset%7B%5Cgamma%7D%7B%5Clongrightarrow%7D%20X)
 
-```xml
-<!-- Single stochastic logistic model population size trajectory.  -->
+The model is so-named because in the large population size limit, the expected
+population size n(t) obeys the logistic growth equation:
 
+![deterministic](http://latex.codecogs.com/gif.latex?%5Cfrac%7Bdn%7D%7Bdt%7D%20%3D%20%5Clambda%20n%5Cleft%281-%5Cfrac%7Bn%7D%7B%5Clambda/%5Cgamma%7D%5Cright%29)
+
+# Input file specification
+
+We will now piece together a MASTER input file describing the model and other information needed to generate the simulated population size history.  Firstly, we open a blank text file in a text editor.  We then enter the following XML element which serves to (a) notify the program that this is a valid input file and (b) specify the locations of the BEAST plugins constituting MASTER.  (This element must exist in every MASTER input file.)
+
+```xml
+<beast version='2.0' namespace='master.beast:beast.core.parameter'>
+</beast>
+```
+
+Within this element, we then add the `<run>` element which specifies high-level details
+about the type of calculation to be run.  In our case, we desire a single simulated
+trajectory with a fixed length of 20 days.  The XML thus becomes:
+
+```xml
+<beast version='2.0' namespace='master.beast:beast.core.parameter'>
+    <run spec='Trajectory'
+         simulationTime='20'>
+
+    </run>
+</beast>
+```
+
+We now come to the specification of the model itself.  This is achieved by placing a
+`<model>` element within `<run>`.  This element takes the form
+
+```xml
 <beast version='2.0' namespace='master.beast:beast.core.parameter'>
     <run spec='Trajectory'
          simulationTime='20'
          verbosity='1'>
-        
-        <!-- <stepper spec='TauLeapingStepper' stepSize="0.01" /> -->
-        <stepper spec='GillespieStepper' />
 
         <model spec='Model' id='model'>
             <population spec='Population' populationName="X" id='X'/>
@@ -37,3 +64,5 @@ of the logistic model.
     </run>
 </beast>
 ```
+
+# Output file interpretation
