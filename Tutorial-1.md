@@ -38,7 +38,32 @@ trajectory with a fixed length of 20 days.  The XML thus becomes:
 ```
 
 We now come to the specification of the model itself.  This is achieved by placing a
-`<model>` element within `<run>`.  This element takes the form
+`<model>` element within `<run>`.  In the case of the stochastic logistic model described above,
+the `<model>` element takes the form
+
+```xml
+<model spec='Model' id='model'>
+    <population spec='Population' populationName="X" id='X'/>
+    <reaction spec='Reaction' reactionName="Birth" rate="1.0">
+        X -> 2X
+    </reaction>
+    <reaction spec='Reaction' reactionName="Death" rate="0.01">
+        2X -> X
+    </reaction>
+</model>
+```
+
+This `<model>` contains two distinct element types.  Firstly, the `<population>` element is used to indicate that the model includes an unstructured population named "X".  (The value of the `id` attribute is distinct from this name and is used to refer to this particular population element from elsewhere in the XML file.)  Secondly, the `<reaction>` elements specify the individual birth and death processes in the model in a very similar form to that given in the reactions at the start of this page.  Each of these processes/reactions are given an appropriate name and rate via the `reactionName` and `rate` attributes.
+
+An equally important ingredient in specifying the details of the simulation is the initial condition, specified via the `<initialState>` element.  For simple population-level stochastic simulations such as this, initial state specification equates simply to specifying the initial size of the constituent populations.  These sizes are given by adding `<populationSize>` elements as necessary.  In the case of the stochastic logistic model we only need one of these elements:
+
+```xml
+<initialState spec='InitState'>
+    <populationSize spec='PopulationSize' population="@X" size='1'/>
+</initialState>
+```
+
+Note that populations not explicitly set to an initial value will be implicitly assumed to have an initial value of zero.
 
 ```xml
 <beast version='2.0' namespace='master.beast:beast.core.parameter'>
