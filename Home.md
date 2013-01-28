@@ -4,7 +4,6 @@ project webpage at http://tgvaughan.github.com/MASTER.
 
 Introduction
 ============
-![E=mc^2](http://latex.codecogs.com/gif.download?E=mc^2)
 
 What is MASTER?
 ---------------
@@ -30,6 +29,12 @@ Input file format
 Tutorials
 =========
 
-* [[Tutorial 1]]: Simulating dynamics under stochastic logistic model.
+* [[Tutorial 1]]: Simulating dynamics under stochastic logistic model.  (Basic usage, end conditions, output processing.)
+
+* [[Tutorial 2]]: Estimating moments from an ensemble of realizations of an island migration model.  (Stochastic moment estimation, structured populations.)
+
+* [[Tutorial 3]]: Simulating an infection transmission tree from an epidemic model.  (Inheritance graph simulation, inheritance graph output.)
+
+* [[Tutorial 4]]: Structured coalescent trees.  (Advanced inheritance graphs, reverse-time output.)
 
 
