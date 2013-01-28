@@ -4,7 +4,9 @@ The `<output>` elements are used to specify particular ways of writing the resul
 
 The most general type of output element is the `JsonOutput` type which is specified in the following way:
 
+```xml
     <output spec='JsonOutput' fileName='STRING'/>
+```
 
 where the `fileName` attribute is used to specify the name of the output file.  As indicated by the name of the type, this output generates a JSON-formatted output file.  The precise contents of the file depend on the type of the simulation, however:
 
@@ -22,9 +24,11 @@ where the `fileName` attribute is used to specify the name of the output file.  
 
 The `NewickOutput` output element is applicable only to those simulations that result in inheritance graphs.  It is specified in the following way:
 
+```xml
     <output spec='NewickOutput' fileName='STRING'
             reverseTime='BOOLEAN'
             collapseSingleChildNodes='BOOLEAN'/>
+```
 
 where the `fileName` attribute specifies the name of an output file and `reverseTime` determines whether the graph should be read in forward or reverse time.  Once the simulation is complete, the output file contains one (in the case of `InheritanceTrajectory` simulations) or more (as in the case of `InheritanceEnsemble` simulations) [extended Newick](http://www.biomedcentral.com/1471-2105/9/532/) representations of the simulated inheritance graph(s).  (In the special case that a graph is tree-like in the time-direction specified, this extended format reduces to the standard Newick representation.)  If the `collapseSingleChildNodes` attribute is set to "true",  nodes that represent changes of lineage state (e.g. migration events) rather than multifurcations are removed from the graph prior to constructing the Newick representation.  This is sometimes necessary for the Newick string to be parsed by external utilities such as [APE](http://cran.r-project.org/web/packages/ape/).
 
@@ -32,8 +36,10 @@ where the `fileName` attribute specifies the name of an output file and `reverse
 
 The `NexusOutput` output element is also only applicable to inheritance simulations.  It is specified via:
 
+```xml
     <output spec='NexusOutput' fileName='STRING'
             reverseTime='BOOLEAN'
             collapseSingleChildNodes='BOOLEAN'/>
+```
 
 where the attributes have the meanings described above.  Just as for `NewickOutput`, this output produces extended Newick representations of the graphs.  This output, however, packs these representations into a [NEXUS](http://dx.doi.org/10.1093%2Fsysbio%2F46.4.590) file.  Additionally, this output makes use of the annotations that NEXUS allows to include information about the specific population carrying each lineage at each node and the name of the reaction which produced that node.  These files can be visualized using [FigTree](http://tree.bio.ed.ac.uk/software/figtree/) .
