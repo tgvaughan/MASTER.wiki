@@ -1,10 +1,12 @@
 The `<reaction>` element in an inheritance model has the following form, which is subtly different from that used in a non-inheritance model:
 
+```xml
     <reaction spec='InheritanceReaction'
               reactionName='STRING'
               rate='DOUBLE'>
       <!-- Inheritance reaction string -->
     </reaction>
+```
 
 The value of the `<reaction>` element contains an inheritance reaction string, which is almost identical to the non-inheritance reaction string.  The only difference is that the inheritance reaction string allows one to explicitly specify the inheritance relationships between reactant and product individuals.  It takes the form
 
