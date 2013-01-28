@@ -1,5 +1,7 @@
 # Stochastic Logistic Model Simulation
 
+[[images/StochasticLogistic.png]]
+
 In this first tutorial, we will demonstrate a very basic use of MASTER by
 using it to generate a simulated population history under a stochastic version
 of the logistic model.  We will also demonstrate how to visualize the result
