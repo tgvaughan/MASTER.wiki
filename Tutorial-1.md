@@ -1,7 +1,5 @@
 # Stochastic Logistic Model Simulation
 
-[[images/StochasticLogistic.png]]
-
 In this first tutorial, we will demonstrate a very basic use of MASTER by
 using it to generate a simulated population history under a stochastic version
 of the logistic model.  We will also demonstrate how to visualize the result
@@ -133,3 +131,5 @@ The XML above should be saved in a file named something sensible such as `Stocha
 > plot(df$t, df$X[[1]], 's', col='blue', xlab='Time', ylab='Population size')
 > lines(c(0,30), c(100,100), lty=2, col='red', lwd=2)
 ```
+
+[[images/StochasticLogistic.png]]
