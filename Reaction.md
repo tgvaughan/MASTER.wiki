@@ -1,8 +1,10 @@
 The `<reaction>` element is defined in the following way:
 
+```xml
     <reaction spec='Reaction' reactionName='STRING' rate='DOUBLE'>
       <!-- Reaction String -->
     </reaction>
+```
 
 The optional `reactionName` attribute can be used to specify a unique identifying name of the reaction.  The `rate` attribute specifies the rate at which the reaction will occur, per individual reactant configuration.  (If a reaction requiring two individual members of a population of size 10 has a rate of 0.1, the overall _propensity_ of that reaction will be 0.1*10*(10-1)=9 per unit time.)
 
