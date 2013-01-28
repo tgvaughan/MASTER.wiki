@@ -1,5 +1,6 @@
 A `EnsembleSummary` simulation is similar to the `Ensemble` simulation type in that it specifies the calculation of multiple trajectories under the same model.  However, unlike the `Ensemble` type which records the full population size history of every simulation, the `EnsembleSummary` type uses the simulated population sizes to estimate the values of certain "moments" at a fixed set of evenly spaced times.  At the outermost level, it is defined using the following `<run>` element:
 
+```xml
     <run spec='Trajectory'
          nTraj="INTEGER"
          simulationTime="DOUBLE"
@@ -20,6 +21,7 @@ A `EnsembleSummary` simulation is similar to the `Ensemble` simulation type in t
       <!-- Outputs-->
 
     </run>
+```
 
 The `nTraj` attribute specifies the number of trajectories which will be used to estimate the moments.  The more trajectories you use, the better the estimates will be.
 
