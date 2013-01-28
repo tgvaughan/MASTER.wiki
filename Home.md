@@ -4,6 +4,7 @@ project webpage at http://tgvaughan.github.com/MASTER.
 
 Introduction
 ============
+![E=mc^2](http://latex.codecogs.com/gif.download?E=mc^2)
 
 What is MASTER?
 ---------------
