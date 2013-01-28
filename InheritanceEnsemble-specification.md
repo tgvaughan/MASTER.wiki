@@ -1,5 +1,6 @@
 The `InheritanceEnsemble` simulation is a trivial extension to the [[InheritanceTrajectory-specification]] that adds the capacity to generate multiple trajectories using a single MASTER execution.  At the outermost level, it is defined using the following `<run>` element:
 
+```xml
     <run spec='InheritanceEnsemble'
          nTraj="INTEGER"
          simulationTime="DOUBLE"
@@ -20,6 +21,7 @@ The `InheritanceEnsemble` simulation is a trivial extension to the [[Inheritance
       <!-- Outputs-->
 
     </run>
+```
 
 The `nTraj` attribute specifies the number of independent inheritance trajectories to generate in this simulation run.  Trajectories discarded due to a rejection end condition are not included in this count.
 
