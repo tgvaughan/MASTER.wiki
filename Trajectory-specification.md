@@ -1,5 +1,6 @@
 A `Trajectory` simulation is the basic type of simulation that MASTER can handle.  At the outermost level, it is defined using the following `<run>` element:
 
+```xml
     <run spec='Trajectory'
          simulationTime="DOUBLE"
          nSamples="INTEGER"
@@ -17,6 +18,7 @@ A `Trajectory` simulation is the basic type of simulation that MASTER can handle
       <!-- Outputs-->
 
     </run>
+```
 
 The `simulationTime` attribute specifies the length of time the simulation is run for.  This becomes a _maximum_ time when other explicit end conditions are included.
 
