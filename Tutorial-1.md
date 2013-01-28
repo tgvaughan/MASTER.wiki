@@ -104,4 +104,26 @@ Bringing all of these elements together, we have the final MASTER input file spe
 
 The XML above should be saved in a file named something sensible such as `StochasticLogistic.xml`.  The specifics of how MASTER is executed will depend on your operating system and are described on the main page.  Once this process is complete, however, the result will be the same - a file named `StochasticLogistic_out.json` containing the results of the simulation will appear ready for additional processing or visualization.
 
-# Output file interpretation
+# Output file processing using R
+
+```r
+> install.packages('rjson')
+```
+
+```r
+> library(rjson)
+```
+
+```r
+> setwd('/path/to/output/')
+```
+
+```r
+> df <- fromJSON(file='StochasticLogistic_out.json')
+> names(df)
+[1] "t"   "sim" "X"  
+```
+
+```r
+> plot(df$t, df$X[[1]]
+```
