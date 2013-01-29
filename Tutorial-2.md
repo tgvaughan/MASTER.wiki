@@ -88,6 +88,7 @@ The initial state chosen above is likely to frequently lead to a premature extin
   <population spec='Population' type='@X' location='1'/>
 </populationEndCondition>
 ```
+Here we have stated that the calculation of a given trajectory must be stopped if ever the sum of the sizes of the populations specified by the included `<population>` elements is found to be less than or equal to 0.  (Setting the `exceedCondition` attribute to "true" causes the direction of the inequality to be reversed.)  Exactly what occurs when the condition is met is specified by the `isRejection` element which, if set to true as is the case here, causes the partially completed trajectory to be completely discarded.  This is the only option for `EnsembleSummary` calculations.  For `Trajectory` and `Ensemble` calculations, however, partially complete trajectories can be included in the output by setting `isRejection="false"`.
 
 ## Moments
 
