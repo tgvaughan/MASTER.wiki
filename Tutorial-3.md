@@ -49,18 +49,22 @@ This is the approach which is used in the model specification above.  It causes 
 
 ## Initial state
 
+The initial state is given specified using a very similar form to that used in the context of the non-inheritance calculations.  The major difference, however, is that along with setting the non-zero population sizes, it specifies the addition of special individuals which seed lineages in the simulated inheritance graph.  In our case, we are interested in simulating the infection transmission tree and thus add the instigator of the epidemic, a member of the infected population, as a lineage seed.
 ```xml
 <initialState spec='InitState'>
   <populationSize spec='PopulationSize' population='@S' size='199'/>
   <lineageSeed spec='Individual' population='@I'/>
 </initialState>
 ```
+Note that the total population size is the _sum_ of sizes specified in the `<populationSize>` elements and the number of `<lineageSeed>` elements.
 
 ## End condition
 
+You may have noticed that in the `<run>` element for this calculation we did not specify a fixed simulation time period.  As the epidemic will certainly terminate at some finite time due to the nature of the model, we instead specify the following end condition:
 ```xml
 <lineageEndCondition spec='LineageEndCondition' nLineages="0"/>
 ```
+This causes the calculation to terminate once the number of remaining lineages (initially 1) falls to zero.
 
 ## Output options
 
