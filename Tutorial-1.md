@@ -42,6 +42,7 @@ trajectory with a fixed length of 20 days.  The XML thus becomes:
 </beast>
 ```
 
+## Model
 We now come to the specification of the model itself.  This is achieved by placing a
 `<model>` element within `<run>`.  In the case of the stochastic logistic model described above,
 the `<model>` element takes the form
@@ -60,6 +61,7 @@ the `<model>` element takes the form
 
 This `<model>` contains two distinct element types.  Firstly, the `<population>` element is used to indicate that the model includes an unstructured population named "X".  (The value of the `id` attribute is distinct from this name and is used to refer to this particular population element from elsewhere in the XML file.)  Secondly, the `<reaction>` elements specify the individual birth and death processes in the model in a very similar form to that given in the reactions at the start of this page.  Each of these processes/reactions are given an appropriate name and rate via the `reactionName` and `rate` attributes.  In this case we have chosen rates ![lambda=1](http://latex.codecogs.com/gif.latex?%5Cinline%20%5Clambda%3D1) and ![gamma=0.01](http://latex.codecogs.com/gif.latex?%5Cinline%20%5Cgamma%3D0.01), corresponding to a carrying capacity of 100 in the deterministic limit.
 
+## Initial conditions
 An equally important ingredient in specifying the details of the simulation is the initial condition, specified via the `<initialState>` element.  For simple population-level stochastic simulations such as this, initial state specification equates simply to specifying the initial size of the constituent populations.  These sizes are given by adding `<populationSize>` elements as necessary.  In the case of the stochastic logistic model we only need one of these elements:
 ```xml
 <initialState spec='InitState'>
@@ -70,13 +72,14 @@ Note that a `population` attribute is used to specify the particular population 
 
 Note that populations not explicitly set to an initial value will be implicitly assumed to have an initial value of zero.
 
+## Output specification
 The final component of our input file is involved in determining what MASTER does with the simulated history it generates.  This is achieved through the use of the following `<output>` element:
 ```xml
 <output spec='JsonOutput' fileName='StochasticLogistic_out.json'/>
 ```
 which tells MASTER that the output should be written in JSON format to the file `StochasticLogistic_out.json`.
 
----
+## Full input file
 Bringing all of these elements together, we have the final MASTER input file specifying the required calculation:
 ```xml
 <beast version='2.0' namespace='master.beast:beast.core.parameter'>
