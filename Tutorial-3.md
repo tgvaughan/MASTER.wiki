@@ -75,6 +75,8 @@ As we have included the `samplePopulationSizes="true"` attribute in the `<run>` 
 <output spec='JsonOutput' fileName='SIRTree_output.json'/>
 ```
 
+Note that the NEXUS and Newick tree output formats differ in some non-superficial ways.  In particular, as described in the [[output element description|output]], the Newick format contains only the bare tree structure while the NEXUS format includes node annotations that specify the reactions which result in tree modifications and the populations which carry the lineage above each node in the tree.
+
 ## Complete input file
 
 With these elements combined, we have the following MASTER simulation specification:
@@ -113,4 +115,4 @@ With these elements combined, we have the following MASTER simulation specificat
 
 # Visualization
 
-The 
+The generated NEXUS and 
