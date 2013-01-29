@@ -118,6 +118,20 @@ Additionally, we may be interested in statistical correlations between the popul
   <factor spec='Population' type="@X" location="1"/>
 </moment>
 ```
+Note that here we must specify the attribute `momentName`, and that the element includes _two_ `<factor>` elements specifying each population size component of the desired product.
+
+Finally, we can keep track of the total population size by using another `<momentGroup>` element:
+```xml
+<momentGroup spec='MomentGroup' momentGroupName='N' sum="true">
+  <moment spec='Moment'>
+    <factor spec='Population' type="@X" location="0"/>
+  </moment>
+  <moment spec='Moment'>
+    <factor spec='Population' type="@X" location="1"/>
+  </moment>
+</momentGroup>
+```
+This essentially identical in form to the element specifying the mean individual population size moments, the only difference being the inclusion of the `sum="true"` attribute which causes MASTER to add together the individual moment estimates specified by the `<moment>` elements before recording the result in the output file.
 
 ## Stochastic algorithm specification
 
