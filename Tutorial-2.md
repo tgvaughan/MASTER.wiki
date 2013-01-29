@@ -23,6 +23,17 @@ The notation ![m_ij](http://latex.codecogs.com/gif.latex?%5Cinline%20m_%7Bij%7D)
 
 # Input file specification
 
+```r
+<beast version='2.0' namespace='master.beast:beast.core.parameter'>    
+  <run spec='EnsembleSummary'
+       simulationTime='10'
+       nSamples='1001'
+       nTraj='5000'>
+
+  </run>
+</beast>
+```
+
 ## Model
 
 ## Initial state
