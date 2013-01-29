@@ -133,11 +133,13 @@ Once loaded, we can interrogate the data variable using the `names` function:
 > names(df)
 [1] "t"   "sim" "X"  
 ```
-Here we see that 
+Here we see that `df` contains three distinct elements.  The element `df$t` contains an array of the times at which the simulated population size has been recorded. The population sizes themselves are contained in the array `df$X[[1]]`.  (The reason for the `[[1]]` is that population types in general encompass one or more locations.  In this case, of course, the population is unstructured - but we must still identify the single "location" within it.)  The remaining element `df$sim` contains a variety of information about the calculation itself and can be useful for keeping track of the conditions under which the output was generated.
 
+The simulated population history can now be visualized using the following plot command, which should open up a new plot window illustrating the results.  (If you have problems getting the plot window to appear, you should consult the R documentation specific to your system.)
 ```r
 > plot(df$t, df$X[[1]], 's', col='blue', xlab='Time', ylab='Population size')
 > lines(c(0,30), c(100,100), lty=2, col='red', lwd=2)
 ```
+The result of this command is shown below.  The carrying capacity from the deterministic approximation is also shown for comparison.
 
 [[images/StochasticLogistic.png]]
