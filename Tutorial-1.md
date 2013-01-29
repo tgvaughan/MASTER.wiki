@@ -16,7 +16,7 @@ process described by the following pair of reactions:
 The model is so-named because in the large population size limit, the expected
 population size n(t) obeys the logistic growth equation:
 
-![deterministic](http://latex.codecogs.com/gif.latex?%5Cfrac%7Bdn%7D%7Bdt%7D%20%3D%20%5Clambda%20n%5Cleft%281-%5Cfrac%7Bn%7D%7B%5Clambda/%5Cgamma%7D%5Cright%29)
+![deterministic](http://latex.codecogs.com/gif.latex?%5Cfrac%7Bdn%28t%29%7D%7Bdt%7D%20%3D%20%5Clambda%20n%28t%29%5Cleft%281-%5Cfrac%7Bn%28t%29%7D%7B%5Clambda/%5Cgamma%7D%20%5Cright%20%29)
 
 We thus expect the population size of the stochastic model to stabilize near the deterministic carrying capacity ![n_c=lambda/gamma](http://latex.codecogs.com/gif.latex?%5Cinline%20n_c%3D%5Clambda/%5Cgamma) for any initial population size >= 1.
 
@@ -61,12 +61,12 @@ the `<model>` element takes the form
 This `<model>` contains two distinct element types.  Firstly, the `<population>` element is used to indicate that the model includes an unstructured population named "X".  (The value of the `id` attribute is distinct from this name and is used to refer to this particular population element from elsewhere in the XML file.)  Secondly, the `<reaction>` elements specify the individual birth and death processes in the model in a very similar form to that given in the reactions at the start of this page.  Each of these processes/reactions are given an appropriate name and rate via the `reactionName` and `rate` attributes.  In this case we have chosen rates ![lambda=1](http://latex.codecogs.com/gif.latex?%5Cinline%20%5Clambda%3D1) and ![gamma=0.01](http://latex.codecogs.com/gif.latex?%5Cinline%20%5Cgamma%3D0.01), corresponding to a carrying capacity of 100 in the deterministic limit.
 
 An equally important ingredient in specifying the details of the simulation is the initial condition, specified via the `<initialState>` element.  For simple population-level stochastic simulations such as this, initial state specification equates simply to specifying the initial size of the constituent populations.  These sizes are given by adding `<populationSize>` elements as necessary.  In the case of the stochastic logistic model we only need one of these elements:
-
 ```xml
 <initialState spec='InitState'>
     <populationSize spec='PopulationSize' population="@X" size='1'/>
 </initialState>
 ```
+Note that a `population` attribute is used to specify the particular population that the size refers to.  In this case, we have used a BEAST reference to the population element given earlier in the XML.  Such references are made up of an "@" followed by the BEAST ID of the element we're referring to, which in this case is "X".
 
 Note that populations not explicitly set to an initial value will be implicitly assumed to have an initial value of zero.
 
@@ -133,7 +133,7 @@ Once loaded, we can interrogate the data variable using the `names` function:
 > names(df)
 [1] "t"   "sim" "X"  
 ```
-Here we see that `df` contains three distinct elements.  The element `df$t` contains an array of the times at which the simulated population size has been recorded. The population sizes themselves are contained in the array `df$X[[1]]`.  (The reason for the `[[1]]` is that population types in general encompass one or more locations.  In this case, of course, the population is unstructured - but we must still identify the single "location" within it.)  The remaining element `df$sim` contains a variety of information about the calculation itself and can be useful for keeping track of the conditions under which the output was generated.
+Here we see that `df` contains three distinct elements.  The element `df$t` contains an array of the times at which the simulated population size has been recorded. The population sizes themselves are contained in the array df$X&#91;&#91;1&#93;&#93;.  (The reason for the "&#91;&#91;1&#93;&#93;" is that population types in general encompass one or more locations.  In this case, of course, the population is unstructured - but we must still identify the single "location" within it.)  The remaining element `df$sim` contains a variety of information about the calculation itself and can be useful for keeping track of the conditions under which the output was generated.
 
 The simulated population history can now be visualized using the following plot command, which should open up a new plot window illustrating the results.  (If you have problems getting the plot window to appear, you should consult the R documentation specific to your system.)
 ```r
