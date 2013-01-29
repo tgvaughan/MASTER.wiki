@@ -8,24 +8,26 @@ Secondly, the recovery process occurs at rate ![gamma](http://latex.codecogs.com
 
 ![Recovery](http://latex.codecogs.com/gif.latex?I%20%5Coverset%7B%5Cgamma%7D%7B%5Clongrightarrow%7D%20R)
 
-Note that while the above reactions are sufficient to describe the stochastic dynamics of the population sizes, they in no way specify which (if any) reactants are parents of each of the products.  In particular, should we consider the incoming I and S individuals to _both_ be parents of the newly infected individual?  In terms of the animals involved, it may make sense to consider a continuous lineage crossing from S to I at this point, seeing as the conversion represents a single animal becoming infected.  In terms of the pathogen, however, it may instead make sense to consider the I reactant as the parent of both infected products, as this represents the path of infection transmission.
+Note that while the above reactions are sufficient to describe the stochastic dynamics of the population sizes, they in no way specify which (if any) reactants are parents of each of the products.  For instance, should we consider the incoming I and S individuals to _both_ be parents of the newly infected individual?  In terms of the animals involved, it may make sense to consider a continuous lineage crossing from S to I at this point, seeing as the conversion represents a single animal becoming infected.  In terms of the pathogen, however, it may instead make sense to consider the I reactant as the parent of both infected products, as this represents the path of infection transmission.
 
 Due to this ambiguity, it is clear that additional information beyond the given reaction scheme is required in order to construct an inheritance tree or graph.  We show how to specify this information in MASTER below.
 
 # Input file
 
+To generate an inheritance graph or tree, we make use of the [[InheritanceTrajectory|InheritanceTrajectory specification]] calculation type.  The outer XML elements are:
 ```xml
 <beast version='2.0' namespace='master.beast:beast.core.parameter'>
   <run spec='InheritanceTrajectory'
-       samplePopulationSizes="true"
-       verbosity="1">
+       samplePopulationSizes="true">
 
   </run>
 </beast>
 ```
+The inheritance trajectory `<run>` element takes similar attributes to that of the regular trajectory calculation type.  The difference here is the inclusion of the `samplePopulationSizes` attribute which, when set to "true", causes MASTER to record population size dynamics in addition to the inheritance graph.
 
 ## Model
 
+The model specification is structurally very similar to that of [[trajectory|Trajectory specification]], [[ensemble|Ensemble specification]] and [[ensemble summary|EnsembleSummary specification]] calculation types.  The primary difference is that the model here must be of type [[InheritanceModel||model (inheritance)]], and the `<reaction>` elements must be of type [[InheritanceReaction|reaction (inheritance)]].
 ```xml
 <model spec='InheritanceModel' id='model'>
   <population spec='Population' id='S' populationName='S'/>
