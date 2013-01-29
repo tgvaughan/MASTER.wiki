@@ -26,7 +26,7 @@ For brevity, we focus here on the special case of 2 demes.  However, the present
 # Input file specification
 
 As in the previous tutorial, we begin by specifying the overall type of calculation we would like MASTER to perform.  In this case, we intend to estimate moments of the population sizes by averaging functions of these sizes over many independent stochastic simulations.  MASTER provides a specific calculation type for this purpose: the `EnsembleSummary`.  It is specified using the following `<run>` element, which is contained within the `<beast>` element exactly as before.
-```r
+```xml
 <beast version='2.0' namespace='master.beast:beast.core.parameter'>    
   <run spec='EnsembleSummary'
        simulationTime='10'
@@ -40,7 +40,13 @@ When specifying an `EnsembleSummary`, the `<run>` element must be given two addi
 
 ## Model
 
-Translating the reaction scheme above into a `<model>` element for inclusion in the `<run>` element above is slightly more complicated than in [[tutorial 1]] due to the additional population structure.
+Translating the reaction scheme above into a `<model>` element for inclusion in the `<run>` element above is slightly different to that presented in [[tutorial 1]] due to the population structure.  The first difference is that rather than specifying the constituent populations individually using `<population>` elements, we define a population *type*:
+```xml
+    <model spec='Model' id='model'>
+      <populationType spec='PopulationType' typeName='X' dim='2' id='X'/>
+
+    </model>
+```
 
 ## Initial state
 
