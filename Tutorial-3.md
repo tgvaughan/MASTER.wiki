@@ -1,0 +1,15 @@
+The previous tutorials have focused on the stochastic simulation of population size dynamics.  We now turn to the second major application of MASTER: inheritance graph simulation.  Simply put, MASTER allows one to combine the "reaction" description of a stochastic population process with information about which reactant individual parents which product individual.  This additional information can then be used to simulate trees or graphs representing the inheritance relationships between a subset of the individuals in the model, *in conjunction* with the simulation of the population size dynamics.
+
+To illustrate this, we use the stochastic SIR model from epidemiology.  This model involves a population of humans or animals divided into three compartment: the S compartment containing individuals currently _susceptible_ to a contagious disease, the I compartment containing individuals currently _infected_ with the disease, and the R compartment containing individuals which have _recovered_ from the disease.  Individuals in these compartments are subject to two distinct processes.  Firstly, the infection process takes place at rate ![beta](http://latex.codecogs.com/gif.latex?%5Cinline%20%5Cbeta) and requires interaction between a susceptible and an infected individual and produces a second infected individual:
+
+![Infection](http://latex.codecogs.com/gif.latex?S%20&plus;%20I%20%5Coverset%7B%5Cbeta%7D%7B%5Clongrightarrow%7D%202I)
+
+Secondly, the recovery process occurs at rate ![gamma](http://latex.codecogs.com/gif.latex?%5Cinline%20%5Cgamma) and involves an infected individual spontaneously recovering and moving to the R compartment:
+
+![Recovery](http://latex.codecogs.com/gif.latex?I%20%5Coverset%7B%5Cgamma%7D%7B%5Clongrightarrow%7D%20R)
+
+Note that while the above reactions are sufficient to describe the stochastic dynamics of the population sizes, they in no way specify which (if any) reactants are parents of each of the products.  In particular, should we consider the incoming I and S individuals to _both_ be parents of the newly infected individual?  In terms of the animals involved, it may make sense to consider a continuous lineage crossing from S to I at this point, seeing as the conversion represents a single animal becoming infected.  In terms of the pathogen, however, it may instead make sense to consider the I reactant as the parent of both infected products, as this represents the 
+
+# Input file
+
+## Model
