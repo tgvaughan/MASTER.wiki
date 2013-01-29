@@ -13,8 +13,7 @@ process described by the following pair of reactions:
 
 ![death](http://latex.codecogs.com/gif.latex?2X%20%5Coverset%7B%5Cgamma%7D%7B%5Clongrightarrow%7D%20X)
 
-The model is so-named because in the large population size limit, the expected
-population size n(t) obeys the logistic growth equation:
+The first may describe asexual reproduction of an individual and occurs at an average rate ![lambda](http://latex.codecogs.com/gif.latex?%5Cinline%20%5Clambda) while the second describes a non-linear death process as may be expected to occur as a result of resource competition and which occurs at the average rate ![gamma](http://latex.codecogs.com/gif.latex?%5Cinline%20%5Cgamma).  The model is so-named because in the large population size limit, the expected population size n(t) obeys the logistic growth equation:
 
 ![deterministic](http://latex.codecogs.com/gif.latex?%5Cfrac%7Bdn%28t%29%7D%7Bdt%7D%20%3D%20%5Clambda%20n%28t%29%5Cleft%281-%5Cfrac%7Bn%28t%29%7D%7B%5Clambda/%5Cgamma%7D%20%5Cright%20%29)
 
