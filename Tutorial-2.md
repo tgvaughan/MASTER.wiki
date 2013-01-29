@@ -2,7 +2,7 @@ In this second tutorial we explore some of the more advanced features of the MAS
 
 1. simulate under a model composed of an internally structured populations,
 2. alter the stochastic simulation algorithm used,
-3. estimate moments using multiple stochastic realizations, and
+3. estimate moments using many independent stochastic realizations, and
 4. set up state-dependent simulation end conditions.
 
 To explore these features, we consider a model involving a number of distinct demes each of which is subject to a stochastic logistic model similar to that used in [[tutorial 1]]:
@@ -23,6 +23,7 @@ The notation ![m_ij](http://latex.codecogs.com/gif.latex?%5Cinline%20m_%7Bij%7D)
 
 # Input file specification
 
+As in the previous tutorial, we begin by specifying the overall type of calculation we would like MASTER to perform.  In this case, we intend to estimate moments of the population sizes by averaging functions of these sizes over many independent stochastic simulations.  MASTER provides a specific calculation type for this purpose: the `EnsembleSummary`.  It is specified using the following `<run>` element, which is contained within the `<beast>` element exactly as before.
 ```r
 <beast version='2.0' namespace='master.beast:beast.core.parameter'>    
   <run spec='EnsembleSummary'
@@ -33,8 +34,13 @@ The notation ![m_ij](http://latex.codecogs.com/gif.latex?%5Cinline%20m_%7Bij%7D)
   </run>
 </beast>
 ```
+When specifying an `EnsembleSummary`, the `<run>` element must be given two additional attributes in addition to `simulationTime`.  The first, `nSamples` is used to specify the number of evenly spaced time points at which the population sizes will be recorded and moments will be estimated.  The second, `nTraj` specifies the number of statistically independent simulations to perform.
+
+The 
 
 ## Model
+
+The 
 
 ## Initial state
 
