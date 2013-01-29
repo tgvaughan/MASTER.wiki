@@ -97,3 +97,4 @@ Here we have stated that the calculation of a given trajectory must be stopped i
 ## Complete input file
 
 # Output visualization
+[[images/StructuredStochasticLogistic.png]]
