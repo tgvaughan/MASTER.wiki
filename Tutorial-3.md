@@ -14,7 +14,7 @@ Due to this ambiguity, it is clear that additional information beyond the given 
 
 # Input file
 
-```r
+```xml
 <beast version='2.0' namespace='master.beast:beast.core.parameter'>
   <run spec='InheritanceTrajectory'
        samplePopulationSizes="true"
@@ -26,7 +26,7 @@ Due to this ambiguity, it is clear that additional information beyond the given 
 
 ## Model
 
-```r
+```xml
 <model spec='InheritanceModel' id='model'>
   <population spec='Population' id='S' populationName='S'/>
   <population spec='Population' id='I' populationName='I'/>
@@ -39,6 +39,15 @@ Due to this ambiguity, it is clear that additional information beyond the given 
     I -> R
   </reaction>
 </model>
+
+## Initial state
+
+```xml
+<initialState spec='InitState'>
+  <populationSize spec='PopulationSize' population='@S' size='199'/>
+  <lineageSeed spec='Individual' population='@I'/>
+</initialState>
+```
 
 ## End condition
 
