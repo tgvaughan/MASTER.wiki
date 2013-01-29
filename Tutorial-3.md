@@ -115,4 +115,6 @@ With these elements combined, we have the following MASTER simulation specificat
 
 # Visualization
 
-The generated NEXUS and 
+The generated NEXUS and Newick files can be easily visualized using the application [FigTree](http://tree.bio.ed.ac.uk/software/figtree/).  (We currently recommend use of v1.3.1 of this application for reading the NEXUS tree files, as later versions seem to have problems interpreting the extended annotations.)
+
+[[images/SIRTree_output.png]]
