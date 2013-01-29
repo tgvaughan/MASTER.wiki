@@ -279,12 +279,18 @@ legend('topleft', inset=.05,
        c(expression(E(N[1])), expression(E(N[2])), '+/- SD'),
        lty=c(1,1,2), lwd=c(2,2,1), col=c('blue','purple','black'))
 ```
-This produces the figure shown on the left below.
+This produces the figure shown below.  The asymmetry between the quasi-steady state values is due to the corresponding asymmetry in our chosen migration rates.  Note also that the end conditioning removes a significant source of noise in this calculation, meaning that the standard deviations are much smaller than they would be in the absence of the state-dependent post selection.
 
-Additionally, we can use the "X1X2" moment estimate to graph the development of the relative covariance between the stochastic fluctuations in the two demes.  We define this as
+[[images/StructuredStochasticLogistic_mean.png]]
+
+We now use the "X1X2" moment estimate to graph the development of the relative covariance between the stochastic fluctuations in the two demes.  We define this as
 
 ![relative covariance](http://latex.codecogs.com/gif.latex?%5Ctext%7BCov%7D_%7B%5Ctext%7Brel%7D%7D%28N_1%2CN_2%29%3D%5Cfrac%7BE%28N_1N_2%29%7D%7BE%28N_1%29E%28N_2%29%7D)
 
-so that values less than 1 indicate anti-correlation, values greater than 1 indicate positive correlation and values close to or equal to 1 indicate no correlation.  The following 
-
-[[images/StructuredStochasticLogistic.png]]
+so that values less than 1 indicate anti-correlation, values greater than 1 indicate positive correlation and values close to or equal to 1 indicate no correlation.  The following R command produces the required visualization:
+```r
+plot(df$t, df$X1X2$mean[[1]]/df$X$mean[[1]]/df$X$mean[[2]],
+     xlab='Time',
+     ylab=expression(Cov[rel](N[1],N[2])), 'l', lwd=2,
+     main='Inter-deme covariance dynamics')
+```
