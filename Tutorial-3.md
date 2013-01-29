@@ -39,6 +39,7 @@ Due to this ambiguity, it is clear that additional information beyond the given 
     I -> R
   </reaction>
 </model>
+```
 
 ## Initial state
 
