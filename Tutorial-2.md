@@ -294,3 +294,6 @@ plot(df$t, df$X1X2$mean[[1]]/df$X$mean[[1]]/df$X$mean[[2]],
      ylab=expression(Cov[rel](N[1],N[2])), 'l', lwd=2,
      main='Inter-deme covariance dynamics')
 ```
+and its result is shown below.  Here we can clearly see that the population sizes in the two demes are almost completely anti-correlated at the start of the simulation, become significantly positively correlated during the strongest part of the exponential growth phase, before losing much of their correlation toward the end of the simulated time period.
+
+[[images/StructuredStochasticLogistic_cov.png]]
