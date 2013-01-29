@@ -135,6 +135,16 @@ This essentially identical in form to the element specifying the mean individual
 
 ## Stochastic algorithm specification
 
+Up until this point, we have avoided explicit consideration of exactly how MASTER is generating the simulated population dynamics.  In actual fact, however, there are many published algorithms for doing this, each of which have their own benefits and drawbacks.  By default, MASTER uses the stochastic simulation algorithm usually credited to Daniel Gillespie (J. Comp. Phys., 1976).  This algorithm, which can also be explicitly specified using the appropriate [[stepper]], is guaranteed to produce exact draws from the true probability distribution over the stochastic trajectories.
+
+Alternatively, MASTER allows us to select a fixed time-step tau-leaping stochastic integrator (as introduced by Gillespie, J. Comp. Phys., 2001).  Although this algorithm is only asymptotically exact in the limit of small time step, it allows us to trade a small amount of accuracy for a large reduction in computational complexity.  Specifically, for a given time step, the complexity of this algorithm does not depend on the size of the populations involved.  Thus, it is a sensible choice whenever very large populations are involved.
+
+We tell MASTER to use the tau-leaping algorithm by including the following element anywhere inside the `<run>` element:
+```xml
+<stepper spec='TauLeapingStepper' stepSize="0.01"/>
+```
+The `stepSize` attribute determines the time increment that will be used in the simulation.  Note that this is specified completely independently of the `nSamples` attribute in the ensemble summary `<run>` element, which only specifies the number of time points at which moments are estimated.
+
 ## Complete input file
 
 # Output visualization
