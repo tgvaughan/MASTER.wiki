@@ -13,6 +13,10 @@ To explore these features, we consider a model involving a number of distinct de
 
 ![death_linear](http://latex.codecogs.com/gif.latex?X_i%20%5Coverset%7B%5C\eta_i%7D%7B%5Clongrightarrow%7D%200)
 
-There are a few clear differences to the previous model.  Firstly, all reactants and products carry a subscript indicating that they represent individuals belonging to the deme "i".  The rates also carry this subscript allowing for variation of these rates between demes.  Furthermore, we have included a linear decay reaction.
+There are two clear differences to the previous model.  Firstly, all reactants and products carry a subscript indicating that they represent individuals belonging to the deme "i".  (The rates also carry this subscript allowing for variation of these rates between demes.)  Secondly, we have included a linear decay reaction describing the non-competitive spontaneous death of individuals within the deme.
 
-![migration](http://latex.codecogs.com/gif.latex?X_i%20%5Coverset%7Bm_%7Bji%7D%7D%7B%5Clongrightarrow%7DX_j)
+In addition to the within-deme reactions, the model also allows for the movement of individuals between demes i and j via the following stochastic migration process:
+
+![migration](http://latex.codecogs.com/gif.latex?X_i%20%5Coverset%7Bm_%7Bij%7D%7D%7B%5Clongrightarrow%7DX_j)
+
+The notation ![m_ij](http://latex.codecogs.com/gif.latex?%5Cinline%20m_%7Bij%7D) is used to indicate that the inter-deme migration rates form a 
