@@ -92,6 +92,23 @@ Here we have stated that the calculation of a given trajectory must be stopped i
 
 ## Moments
 
+We come now to what might be considered the crux of this tutorial.  Moment estimation is an important use of stochastic numerical approaches, as it is often only the means and variances of population sizes that give any indication of how well a stochastic model agrees with reality. The central idea of this kind of calculation is that for any reasonable function of the population size(s) ![f(n(t))](http://latex.codecogs.com/gif.latex?%5Cinline%20f%28n%28t%29%29) we can write
+
+![momentEst](http://latex.codecogs.com/gif.latex?E%28f%28n%28t%29%29%29%3D%5Clim_%7B%5Cmathcal%7BN%7D%5Crightarrow%5Cinfty%7D%5Cfrac%7B1%7D%7B%5Cmathcal%7BN%7D%7D%5Csum_%7Bl%3D1%7D%5E%7B%5Cmathcal%7BN%7D%7Df%28n_l%28t%29%29)
+
+where ![n_l](http://latex.codecogs.com/gif.latex?%5Cinline%20n_l%28t%29) is the population size at time t obtained from stochastic realization l.  Of course, this equation is only exact in the infinite trajectory limit.  However, the utility of the Monte Carlo approach lies in the fact in many cases of interest the difference between an estimate computed using a finite number of trajectories and the true value decreases monotonically as the number of trajectories used increases.  Thus, we can obtain numerical results to any required precision using only a finite number of stochastic realizations.
+
+```xml
+<momentGroup spec='MomentGroup' momentGroupName='X'>
+  <moment spec='Moment'>
+    <factor spec='Population' type="@X" location="0"/>
+  </moment>
+  <moment spec='Moment'>
+    <factor spec='Population' type="@X" location="1"/>
+  </moment>
+</momentGroup>
+```
+
 ## Stochastic algorithm specification
 
 ## Complete input file
