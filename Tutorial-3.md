@@ -8,8 +8,26 @@ Secondly, the recovery process occurs at rate ![gamma](http://latex.codecogs.com
 
 ![Recovery](http://latex.codecogs.com/gif.latex?I%20%5Coverset%7B%5Cgamma%7D%7B%5Clongrightarrow%7D%20R)
 
-Note that while the above reactions are sufficient to describe the stochastic dynamics of the population sizes, they in no way specify which (if any) reactants are parents of each of the products.  In particular, should we consider the incoming I and S individuals to _both_ be parents of the newly infected individual?  In terms of the animals involved, it may make sense to consider a continuous lineage crossing from S to I at this point, seeing as the conversion represents a single animal becoming infected.  In terms of the pathogen, however, it may instead make sense to consider the I reactant as the parent of both infected products, as this represents the 
+Note that while the above reactions are sufficient to describe the stochastic dynamics of the population sizes, they in no way specify which (if any) reactants are parents of each of the products.  In particular, should we consider the incoming I and S individuals to _both_ be parents of the newly infected individual?  In terms of the animals involved, it may make sense to consider a continuous lineage crossing from S to I at this point, seeing as the conversion represents a single animal becoming infected.  In terms of the pathogen, however, it may instead make sense to consider the I reactant as the parent of both infected products, as this represents the path of infection transmission.
+
+Due to this ambiguity, it is clear that additional information beyond the given reaction scheme is required in order to construct an inheritance tree or graph.  We show how to specify this information in MASTER below.
 
 # Input file
 
+```r
+<beast version='2.0' namespace='master.beast:beast.core.parameter'>
+  <run spec='InheritanceTrajectory'
+       samplePopulationSizes="true"
+       verbosity="1">
+
+  </run>
+</beast>
+```
+
 ## Model
+
+## End condition
+
+## Output options
+
+# Visualization
