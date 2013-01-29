@@ -147,7 +147,7 @@ The `stepSize` attribute determines the time increment that will be used in the 
 
 ## Complete input file
 
-Combining all of these elements together (including the reaction groups omitted for brevity above) yields the following MASTER simulation specification:
+Combining all of these elements together (including the additional reaction group and output elements omitted for brevity above) yields the following MASTER simulation specification:
 ```xml
 <beast version='2.0' namespace='master.beast:beast.core.parameter'>
     
@@ -241,4 +241,5 @@ Combining all of these elements together (including the reaction groups omitted 
 ```
 
 # Output visualization
+
 [[images/StructuredStochasticLogistic.png]]
