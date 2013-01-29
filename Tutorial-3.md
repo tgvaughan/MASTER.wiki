@@ -26,6 +26,20 @@ Due to this ambiguity, it is clear that additional information beyond the given 
 
 ## Model
 
+```r
+<model spec='InheritanceModel' id='model'>
+  <population spec='Population' id='S' populationName='S'/>
+  <population spec='Population' id='I' populationName='I'/>
+  <population spec='Population' id='R' populationName='R'/>
+      
+  <reaction spec='InheritanceReaction' reactionName="Infection" rate="0.005">
+    S + I -> 2I
+  </reaction>
+  <reaction spec='InheritanceReaction' reactionName="Recovery" rate="0.2">
+    I -> R
+  </reaction>
+</model>
+
 ## End condition
 
 ## Output options
