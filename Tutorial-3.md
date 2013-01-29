@@ -52,6 +52,51 @@ Due to this ambiguity, it is clear that additional information beyond the given 
 
 ## End condition
 
+```xml
+<lineageEndCondition spec='LineageEndCondition' nLineages="0"/>
+```
+
 ## Output options
+
+```xml
+<output spec='NewickOutput' fileName='SIRTree_output.newick'/>
+<output spec='NexusOutput' fileName='SIRTree_output.nexus'/>
+<output spec='JsonOutput' fileName='SIRTree_output.json'/>
+```
+
+## Other notes and complete input file
+
+```xml
+<beast version='2.0' namespace='master.beast:beast.core.parameter'>
+  <run spec='InheritanceTrajectory'
+       samplePopulationSizes="true">
+
+    <model spec='InheritanceModel' id='model'>
+      <population spec='Population' id='S' populationName='S'/>
+      <population spec='Population' id='I' populationName='I'/>
+      <population spec='Population' id='R' populationName='R'/>
+      
+      <reaction spec='InheritanceReaction' reactionName="Infection" rate="0.005">
+	S + I -> 2I
+      </reaction>
+      <reaction spec='InheritanceReaction' reactionName="Recovery" rate="0.2">
+	I -> R
+      </reaction>
+    </model>
+    
+    <initialState spec='InitState'>
+      <populationSize spec='PopulationSize' population='@S' size='199'/>
+      <lineageSeed spec='Individual' population='@I'/>
+    </initialState>
+
+    <!-- Simulation will terminate when no lineages remain -->
+    <lineageEndCondition spec='LineageEndCondition' nLineages="0"/>
+    
+    <output spec='NewickOutput' fileName='SIRTree_output.newick'/>
+    <output spec='NexusOutput' fileName='SIRTree_output.nexus'/>
+    <output spec='JsonOutput' fileName='SIRTree_output.json'/>
+  </run>
+</beast>
+```
 
 # Visualization
