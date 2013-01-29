@@ -242,4 +242,42 @@ Combining all of these elements together (including the additional reaction grou
 
 # Output visualization
 
+As in the previous tutorial, we begin by loading the (now installed) rjson library and using `fromJSON` to load the generated output file into R:
+```r
+> library(rjson)
+> df <- fromJSON(file='StructuredStochasticLogistic_out.json')
+```
+When generated from an ensemble summary type calculation, the output file has a slightly different structure compared with that produced by a single trajectory calculation.  This is made clear by the
+output of `names`.
+```r
+> names(df)
+[1] "X1X2"  "t"  "sim"  "N"  "X"
+```
+While the `df$t` and `df$sim` elements remain, we see that the remaining elements are named according to the moment and moment group names chosen in the XML.  Probing deeper we find that the internal structure of these elements also has a different form:
+```r
+> names(df$X)
+[1] "std"  "mean"
+```
+Here `df$X$mean` contains the estimated moment values, while `df$X$std` contains their estimated standard deviations.  Each of these elements are further subdivided into the individual moment time series from within the moment group. (Moments on their own rather than within a group such as "X1X2" contain only a single time series.)  The other moment elements `df$X1X2` and `df$N` are similarly subdivided.
+
+Using this information, we can use the following R commands to plot the estimated expected population sizes and their standard deviations:
+```r
+plot(df$t, df$X$mean[[1]], 'l', col='blue', lwd=2,
+     ylim=c(0,2000),
+     xlab='Time',
+     ylab='Deme population sizes',
+     main='Population size dynamics')
+
+lines(df$t, df$X$mean[[1]]-df$X$std[[1]], col='blue', lty=2)
+lines(df$t, df$X$mean[[1]]+df$X$std[[1]], col='blue', lty=2)
+
+lines(df$t, df$X$mean[[2]], col='purple', lwd=2)
+lines(df$t, df$X$mean[[2]]-df$X$std[[2]], col='purple', lty=2)
+lines(df$t, df$X$mean[[2]]+df$X$std[[2]], col='purple', lty=2)
+
+legend('topleft', inset=.05,
+       c(expression(E(N[1])), expression(E(N[2])), '+/- SD'),
+       lty=c(1,1,2), lwd=c(2,2,1), col=c('blue','purple','black'))
+```
+
 [[images/StructuredStochasticLogistic.png]]
