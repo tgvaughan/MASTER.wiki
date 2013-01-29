@@ -68,14 +68,18 @@ This causes the calculation to terminate once the number of remaining lineages (
 
 ## Output options
 
+As we have included the `samplePopulationSizes="true"` attribute in the `<run>` element, we are free to specify a JSON output file as before.  This will contain the dynamics of the S, I and R population sizes.  In addition, we can specify `NewickOutput` and `NexusOutput` types which, respectively, cause the simulated infection transmission tree to be written out to files in those formats.  In our case, we have chosen to specify all three.
 ```xml
 <output spec='NewickOutput' fileName='SIRTree_output.newick'/>
 <output spec='NexusOutput' fileName='SIRTree_output.nexus'/>
 <output spec='JsonOutput' fileName='SIRTree_output.json'/>
 ```
 
-## Other notes and complete input file
+Note that the NEXUS and Newick tree output formats differ in some non-superficial ways.  In particular, as described in the [[output element description|output]], the Newick format contains only the bare tree structure while the NEXUS format includes node annotations that specify the reactions which result in tree modifications and the populations which carry the lineage above each node in the tree.
 
+## Complete input file
+
+With these elements combined, we have the following MASTER simulation specification:
 ```xml
 <beast version='2.0' namespace='master.beast:beast.core.parameter'>
   <run spec='InheritanceTrajectory'
@@ -110,3 +114,5 @@ This causes the calculation to terminate once the number of remaining lineages (
 ```
 
 # Visualization
+
+The generated NEXUS and 
