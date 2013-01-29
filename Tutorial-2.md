@@ -66,11 +66,32 @@ Our model specification is complete once this `<reactionGroup>` element and thos
 
 ## Initial state
 
+Likewise, the initial state specification is also subtly different than in the previous tutorial.  In that case, the population whose size is to be set to a non-zero could be specified using a `population` attribute and embedding a reference to the `<population>` element in the model specification.  In this case, we must instead use a new `<population>` element so that the specific location of that population within the type can be specified.
+```xml
+<initialState spec='InitState'>
+  <populationSize spec='PopulationSize' size='1'>
+    <population spec='Population' type='@X' location="0"/>
+  </populationSize>
+</initialState>
+```
+Note that here we have specified that the initial state of the system include a single individual in deme 1, and an empty deme 2. 
+
+## End condition
+
+The initial state chosen above is likely to frequently lead to a premature extinction of the population via the spontaneous (linear) death process.  In other words, many of the simulated population size histories generated under this model are likely to immediately decay to zero.  While this is a fact of life and may be something that one wishes to include in the simulated ensemble, it is often desirable to remove these or other kinds of trajectories from the simulated trajectory pool by conditioning on whether or not the simulated system reaches a particular state.  In our case, we wish to condition against such premature extinction by specifying a trajectory end condition using the following element:
+```xml
+<populationEndCondition spec='PopulationEndCondition'
+		        threshold="0"
+			exceedCondition="false"
+			isRejection="true">
+  <population spec='Population' type='@X' location='0'/>
+  <population spec='Population' type='@X' location='1'/>
+</populationEndCondition>
+```
+
 ## Moments
 
 ## Stochastic algorithm specification
-
-## End condition
 
 ## Complete input file
 
