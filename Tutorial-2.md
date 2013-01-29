@@ -47,6 +47,22 @@ Translating the reaction scheme above into a `<model>` element for inclusion in 
 
     </model>
 ```
+In place of the `populationName` attribute this has a `typeName` attribute.  Additionally, it has a `dim` attribute which specifies the number and arrangement of distinct populations within this type.  In this case we are interested only in 2 demes, so we set the value of this attribute accordingly.
+
+We also use a slightly different means of specifying reactions.  Rather than individual `<reaction>` elements, we group similar reactions together using `<reactionGroup>` elements.  For example, we use the following to specify the two possible migration reactions:
+```xml
+<reactionGroup spec='ReactionGroup' reactionGroupName="Migration">	
+  <reaction spec='Reaction' rate="0.1">
+    X[0] -> X[1]
+  </reaction>
+  <reaction spec='Reaction' rate="0.2">
+    X[1] -> X[0]
+  </reaction>
+</reactionGroup>
+```
+Each reaction group contains one or more `<reaction>` elements.  Note that it is not necessary to give each of these elements a `reactionName` attribute, as the group is named as a whole.  Each `<reaction>` element contains a single reaction, specified just as in [[tutorial 1]].  A minor difference in this case, however, is that each reactant and product must contain *both* a population type name and a location/deme index.  As we have specified that X contains only two demes, valid indices are 0 and 1.
+
+Our model specification is complete once this `<reactionGroup>` element and those specifying the birth and death processes described above are added to the `<model>` element.
 
 ## Initial state
 
