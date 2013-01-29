@@ -98,6 +98,7 @@ We come now to what might be considered the crux of this tutorial.  Moment estim
 
 where ![n_l](http://latex.codecogs.com/gif.latex?%5Cinline%20n_l%28t%29) is the population size at time t obtained from stochastic realization l.  Of course, this equation is only exact in the infinite trajectory limit.  However, the utility of the Monte Carlo approach lies in the fact in many cases of interest the difference between an estimate computed using a finite number of trajectories and the true value decreases monotonically as the number of trajectories used increases.  Thus, we can obtain numerical results to any required precision using only a finite number of stochastic realizations.
 
+The most obvious moments to estimate are the expected deme population sizes.  We specify that these moments should be estimated in our calculation by including the following element somewhere within the `<run>` element.
 ```xml
 <momentGroup spec='MomentGroup' momentGroupName='X'>
   <moment spec='Moment'>
@@ -107,6 +108,15 @@ where ![n_l](http://latex.codecogs.com/gif.latex?%5Cinline%20n_l%28t%29) is the 
     <factor spec='Population' type="@X" location="1"/>
   </moment>
 </momentGroup>
+```
+The `momentGroupName` attribute is important, as it is used to name the results of the estimation in the output file.  Each `<moment>` element includes one or more `<factor>` elements which are tied to individual populations.  The sizes of all populations specified within a `<moment>` element are multiplied together before being averaged across trajectories.  Here we have two individual moments specified, each composed of only a single population size factor.
+
+Additionally, we may be interested in statistical correlations between the population sizes in different demes.  In order to calculate this, we need to record an estimate of the moment ![n1n2](http://latex.codecogs.com/gif.latex?%5Cinline%20E%28n_1%28t%29n_2%28t%29%29).  We can do this by including the following `<moment>` element on its own following the previous `<momentGroup>` element:
+```xml
+<moment spec='Moment' momentName='X1X2'>
+  <factor spec='Population' type="@X" location="0"/>
+  <factor spec='Population' type="@X" location="1"/>
+</moment>
 ```
 
 ## Stochastic algorithm specification
