@@ -19,7 +19,9 @@ In addition to the within-deme reactions, the model also allows for the movement
 
 ![migration](http://latex.codecogs.com/gif.latex?X_i%20%5Coverset%7Bm_%7Bij%7D%7D%7B%5Clongrightarrow%7DX_j)
 
-The notation ![m_ij](http://latex.codecogs.com/gif.latex?%5Cinline%20m_%7Bij%7D) is used to indicate that the inter-deme migration rates are in general non-uniform and in particular that each direction may have a distinct rate.
+for all ![i not equal to j](http://latex.codecogs.com/gif.latex?%5Cinline%20i%5Cneq%20j). The notation ![m_ij](http://latex.codecogs.com/gif.latex?%5Cinline%20m_%7Bij%7D) is used to indicate that the inter-deme migration rates are in general non-uniform and in particular that each direction may have a distinct rate.
+
+For brevity, we focus here on the special case of 2 demes.  However, the presented XML code should be easily generalizable to more complicated scenarios.
 
 # Input file specification
 
@@ -34,13 +36,11 @@ As in the previous tutorial, we begin by specifying the overall type of calculat
   </run>
 </beast>
 ```
-When specifying an `EnsembleSummary`, the `<run>` element must be given two additional attributes in addition to `simulationTime`.  The first, `nSamples` is used to specify the number of evenly spaced time points at which the population sizes will be recorded and moments will be estimated.  The second, `nTraj` specifies the number of statistically independent simulations to perform.
-
-The 
+When specifying an `EnsembleSummary`, the `<run>` element must be given two additional attributes in addition to `simulationTime`.  The first, `nSamples` is used to specify the number of evenly spaced time points at which the population sizes will be recorded and moments will be estimated.  The second, `nTraj`, specifies the number of statistically independent simulations to perform.
 
 ## Model
 
-The 
+Translating the reaction scheme above into a `<model>` element for inclusion in the `<run>` element above is slightly more complicated than in [[tutorial 1]] due to the additional population structure.
 
 ## Initial state
 
