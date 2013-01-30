@@ -14,11 +14,15 @@ The backward-time migration rate ![m_ij](http://latex.codecogs.com/gif.latex?%5C
 
 # Input file
 
-The MASTER specification of this model is structurally identical to that in the [[previous tutorial|tutorial 3]].
+The MASTER specification of this model is almost identical from a structural standpoint to that in the [[previous tutorial|tutorial 3]]. We use exactly the same `<run>` element, for instance.  The major differences lie in the specification of the model itself and the way in which the output is generated.
 
 ## Model
 
+
+
 ## End condition
+
+## Output
 
 ## Complete input file
 
@@ -28,23 +32,23 @@ The MASTER specification of this model is structurally identical to that in the 
          verbosity='2'>
         
         <model spec='InheritanceModel'>
-            <populationType spec='PopulationType' typeName='X' id='X' dim="2"/>
+            <populationType spec='PopulationType' typeName='L' id='L' dim="2"/>
 
             <reactionGroup spec='InheritanceReactionGroup' reactionGroupName='Coalescence'>
 	      <reaction spec='InheritanceReaction' rate="1.0">
-                2X[0]:1 -> X[0]:1
+                2L[0]:1 -> L[0]:1
 	      </reaction>
 	      <reaction spec='InheritanceReaction' rate="1.0">
-                2X[1]:1 -> X[1]:1
+                2L[1]:1 -> L[1]:1
 	      </reaction>
             </reactionGroup>
 
             <reactionGroup spec='InheritanceReactionGroup' reactionGroupName='Migration'>
 	      <reaction spec='InheritanceReaction' rate="1.0">
-                X[0] -> X[1]
+                L[0] -> L[1]
 	      </reaction>
 	      <reaction spec='InheritanceReaction' rate="1.0">
-                X[1] -> X[0]
+                L[1] -> L[0]
 	      </reaction>
             </reactionGroup>
 
@@ -52,10 +56,10 @@ The MASTER specification of this model is structurally identical to that in the 
 
         <initialState spec='InitState'>
 	  <lineageSeedMultiple spec='MultipleIndividuals' copies="20" time="0.0">
-	    <population spec='Population' type='@X' location="1"/>
+	    <population spec='Population' type='@L' location="1"/>
 	  </lineageSeedMultiple>
 	  <lineageSeedMultiple spec='MultipleIndividuals' copies="20" time="0.2">
-	    <population spec='Population' type='@X' location="0"/>
+	    <population spec='Population' type='@L' location="0"/>
 	  </lineageSeedMultiple>
         </initialState>
         
