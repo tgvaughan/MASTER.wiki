@@ -8,21 +8,54 @@ Introduction
 What is MASTER?
 ---------------
 
-MASTER (Moments and Stochastic Trees from Event Reactions) is a system for generating simulated dynamics under a certain type of stochastic model commonly used to described the dynamics of discrete populations.  These models come under the broad heading of continuous time discrete state Markovian models.  Specifically, MASTER can simulate the dynamics of processes which can be described in terms of a particular kind of birth-death master equation known as the Chemical (or Combinatoric) Master Equation (CME).  Additionally, trees and networks can be simulated under the same models.  Simulations are specified in a human-readable XML syntax and can be performed using a variety of simulation algorithms.  The results of simulations are stored in highly portable JSON, Newick and NEXUS formats.
+MASTER (Moments and Stochastic Trees from Event Reactions) is a system
+for generating simulated dynamics under a certain type of stochastic
+model commonly used to described the dynamics of discrete populations.
+These models come under the broad heading of continuous time discrete
+state Markovian models.  Specifically, MASTER can simulate the
+dynamics of processes which can be described in terms of a particular
+kind of birth-death master equation known as the Chemical (or
+Combinatoric) Master Equation (CME).  Additionally, trees and networks
+can be simulated under the same models.  Simulations are specified in
+a human-readable XML syntax and can be performed using a variety of
+simulation algorithms.  The results of simulations are stored in
+highly portable JSON, Newick and NEXUS formats.
 
-MASTER is an add-on to the [BEAST 2](http://beast2.cs.auckland.ac.nz/index.php/Main_Page) open source phylogenetic inference package.  For ease of use, however, it is currently distributed in a stand-alone form. 
+MASTER is an add-on to the [BEAST
+2](http://beast2.cs.auckland.ac.nz/index.php/Main_Page) open source
+phylogenetic inference package.  For ease of use, however, it is
+currently distributed in a stand-alone form.
 
 Should I use MASTER?
 --------------------
 
-In deciding whether to use MASTER for a particular problem one should consider the goals that it sets out to achieve, which are as follows.
+In deciding whether to use MASTER for a particular problem one should
+consider the goals that it sets out to achieve, which are as follows.
 
-1. To be a _versitile_ simulator for the study of continuous time stochastic population dynamics models and trees/networks generated. under these models.
-3. To enable _easy distribution) of simulation specifications in an easy-to-read format.
-4. To be _extensible_: it should be possible to add new simulation algorithms relatively easily.
-5. To be _correct_: extensive and ongoing testing allows us to ensure that the implementation is correct (especially where it counts).
+1. To be a _versitile_ simulator for the study of continuous time
+stochastic population dynamics models and trees/networks
+generated. under these models.
+2. To enable _easy distribution_ of simulation specifications in an
+easy-to-read format.
+3. To be _extensible_: it should be possible to add new simulation
+algorithms relatively easily.
+4. To be _correct_: extensive and ongoing testing allows us to ensure
+that the implementation is correct (especially where it counts).
+5. To be as computationally _efficient_ as possible, but only as far
+as the previous goals can still be met.
 
-Having sought to achieve these goals at every stage in the implementation process, 
+The question of whether to use MASTER then boils down to a question of
+how well the goals above align with your own.  Generally speaking, if
+you need to quickly assemble simulations from a variety of different
+continuous-time stochastic population dynamics models and want to
+retain the ability to easily modify the model structure, you may find
+MASTER useful.
+
+On the other hand, if your goal is to perform simulations under a
+_single_ model and computational efficiency is the primary concern, it
+may instead make sense to produce your own tailored simulator.  Even
+in that case, however, MASTER may still prove useful in the initial
+exploratory phase.
 
 General concepts
 ----------------
@@ -41,12 +74,18 @@ Input file format
 Tutorials
 =========
 
-* [[Tutorial 1]]: Simulating dynamics under stochastic logistic model.  (Basic usage, end conditions, output processing.)
+* [[Tutorial 1]]: Simulating dynamics under stochastic logistic model.
+  (Basic usage, end conditions, output processing.)
 
-* [[Tutorial 2]]: Estimating moments from an ensemble of realizations of an island migration model.  (Stochastic moment estimation, structured populations.)
+* [[Tutorial 2]]: Estimating moments from an ensemble of realizations
+  of an island migration model.  (Stochastic moment estimation,
+  structured populations.)
 
-* [[Tutorial 3]]: Simulating an infection transmission tree from an epidemic model.  (Inheritance graph simulation, inheritance graph output.)
+* [[Tutorial 3]]: Simulating an infection transmission tree from an
+  epidemic model.  (Inheritance graph simulation, inheritance graph
+  output.)
 
-* [[Tutorial 4]]: Structured coalescent trees.  (Advanced inheritance graphs, reverse-time output.)
+* [[Tutorial 4]]: Structured coalescent trees.  (Advanced inheritance
+  graphs, reverse-time output.)
 
 
