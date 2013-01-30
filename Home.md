@@ -74,7 +74,10 @@ simulation requested.  This process is outlined as follows.
 
 [[images/usage.png]]
 
-
+The following sections introduce in more detail the kinds of models
+that MASTER can handle, the nomenclature that is needed to specify
+these models within MASTER's framework, and entry points to the full
+description of the MASTER input file syntax.
 
 General concepts
 ----------------
@@ -110,6 +113,7 @@ simulations, with on-the-fly estimation of summary statistics.
 including (not limited to) inheritance graph generation
 5. [[InheritanceEnsemble specification]] - multiple inheritance graph
 simulations
+
 
 Tutorials
 =========
