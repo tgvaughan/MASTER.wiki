@@ -10,6 +10,8 @@ What is MASTER?
 
 MASTER (Moments and Stochastic Trees from Event Reactions) is a system for generating simulated dynamics under a certain type of stochastic model.  These models come under the broad heading of continuous time discrete state Markovian models.  Specifically, MASTER can simulate the dynamics of processes which can be described in terms of a particular kind of birth-death master equation known as the Chemical (or Combinatoric) Master Equation (CME).  Additionally, trees and networks can be simulated under the same models.  Simulations are specified in a human-readable XML syntax and can be performed using a variety of simulation algorithms.  The results of simulations are stored in highly portable JSON, Newick and NEXUS formats.
 
+MASTER is an add-on to the [BEAST 2](http://beast2.cs.auckland.ac.nz/index.php/Main_Page) open source phylogenetic inference package.  For ease of use, however, it is currently distributed in a stand-alone form. 
+
 Who should use MASTER?
 ----------------------
 
