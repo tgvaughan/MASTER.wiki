@@ -57,6 +57,8 @@ In the previous tutorial, we used a `<lineageEndCondition>` element to cause the
 
 ## Output
 
+In this instance we use only the NEXUS output writer.  An important addition is the use of the `reverseTime="true"` attribute, which specifies that the inheritance graph should be read in the opposite direction to that in which it was generated.  If this attribute is missing or set to "false" the NEXUS generator will read the graph in a direction in which it is _not_ tree-like.  A NEXUS file will still be produced, but the Newick strings it contains will be  of the "extended" variety used to describe phylogenetic networks, as described by [Cardona, Rosselló and Valiente, BMC Bioinf. (2008)](http://www.biomedcentral.com/1471-2105/9/532).
+
 ```xml
 <output spec='NexusOutput'
         fileName='StructuredCoalescentTree_out.nexus'
