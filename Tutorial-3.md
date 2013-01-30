@@ -115,6 +115,10 @@ With these elements combined, we have the following MASTER simulation specificat
 
 # Visualization
 
-The generated NEXUS and Newick files can be easily visualized using the application [FigTree](http://tree.bio.ed.ac.uk/software/figtree/).  (We currently recommend use of v1.3.1 of this application for reading the NEXUS tree files, as later versions seem to have problems interpreting the extended annotations.)
+The generated NEXUS and Newick files can be easily visualized using the application [FigTree](http://tree.bio.ed.ac.uk/software/figtree/).  The figure below, for instance, was produced by loading the file SIRTree_output.nexus into v1.4.0 of FigTree, selecting the "polar" tree type, removing the tip labels and using the "reaction" annotation to determine the edge colour.  (This causes the edges to be coloured by the specific process that terminates them.)
 
 [[images/SIRTree_output.png]]
+
+Additionally, the population sizes can be graphed in R using the approach described in [[tutorial 1]]:
+
+[[images/SIRTree_output_pops.png]]
