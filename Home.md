@@ -40,7 +40,7 @@ easy-to-read format.
 3. To be _extensible_: it should be possible to add new simulation
 algorithms relatively easily.
 4. To be _correct_: extensive and ongoing testing allows us to ensure
-that the implementation is correct (especially where it counts).
+that the implementation is correct.
 5. To be as computationally _efficient_ as possible, but only as far
 as the previous goals can still be met.
 
@@ -57,19 +57,24 @@ may instead make sense to produce your own tailored simulator.  Even
 in that case, however, MASTER may still prove useful in the initial
 exploratory phase.
 
-General concepts
-----------------
 
 Installation
 ============
 
-Usage overview
-==============
+Instructions for obtaining and installing MASTER are available on the
+project webpage at http://tgvaughan.github.com/MASTER.
+
+Usage
+=====
 
 The overall usage pattern of 
 
+General concepts
+----------------
+
 Input file format
-=================
+-----------------
+
 
 Tutorials
 =========
