@@ -89,7 +89,7 @@ of the following Chemical Master Equation (CME):
 ![CME](http://latex.codecogs.com/gif.latex?%5Cfrac%7B%5Cpartial%7D%7B%5Cpartial%20t%7DP%28%5Cvec%7Bn%7D%2Ct%29%3D%5Csum_k%5Cleft%5BT_k%28%5Cvec%7Bn%7D-%5Cvec%7Bv%7D_k%29P)
 
 where
-![P(n,t)](http://latex.codecogs.com/gif.latex?P%28%5Cvec%7Bn%7D%2Ct%29)
+![P(n,t)](http://latex.codecogs.com/gif.latex?%5Cinline%20P%28%5Cvec%7Bn%7D%2Ct%29)
 is the probability that the sizes of the populations constituting the
 system are equal to the elements of
 ![n](http://latex.codecogs.com/gif.latex?%5Cvec%7Bn%7D) at time t, and
