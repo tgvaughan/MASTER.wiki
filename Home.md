@@ -164,6 +164,8 @@ be estimated and recorded independently, or summed together.
 Input file format
 -----------------
 
+This section is the entry point to the wiki pages which describe the details of the XML input format used to specify MASTER simulations.  These pages are primarily intended to serve as a reference, so you shouldn't worry too much about reading them in detail until you've completed reading/working through the tutorials.  That said, it is important to understand the structure of the input file at the coarsest level.
+
 MASTER inherits its XML format from [BEAST 2](http://code.google.com/p/beast2/).  Every MASTER XML file must therefore begin with
 
 ```xml
@@ -197,18 +199,18 @@ simulations
 Tutorials
 =========
 
-* [[Tutorial 1]]: Simulating dynamics under stochastic logistic model.
-  (Basic usage, end conditions, output processing.)
+* [[Tutorial 1]]: Simulating dynamics under a stochastic logistic model.
+  _(Basic usage and output processing.)_
 
 * [[Tutorial 2]]: Estimating moments from an ensemble of realizations
-  of an island migration model.  (Stochastic moment estimation,
-  structured populations.)
+  of an island migration model.  _(Stochastic moment estimation,
+  structured populations, end conditions.)_
 
 * [[Tutorial 3]]: Simulating an infection transmission tree from an
   epidemic model.  (Inheritance graph simulation, inheritance graph
   output.)
 
-* [[Tutorial 4]]: Structured coalescent trees.  (Advanced inheritance
-  graphs, reverse-time output.)
+* [[Tutorial 4]]: Structured coalescent trees.  (Explicit inheritance
+  relationship specification, reverse-time output.)
 
 
