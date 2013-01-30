@@ -106,7 +106,9 @@ is the _propensity_ with which a reaction k occurs.  The variables ![lambda_k](h
 
 ![reaction](http://latex.codecogs.com/gif.latex?%5Csum_i%20q_%7Bi%2Ck%7DX_i%20%5Coverset%7B%5Clambda_k%7D%7B%5Clongrightarrow%7D%5Csum_jp_%7Bj%2Ck%7DX_j)
 
-with the understanding that ![v_k=p_k-q_k](http://latex.codecogs.com/gif.latex?%5Cinline%20%5Cvec%7Bv%7D_k%20%3D%20%5Cvec%7Bp%7D_k%20-%20%5Cvec%7Bq%7D_k).
+with the understanding that ![v_k=p_k-q_k](http://latex.codecogs.com/gif.latex?%5Cinline%20%5Cvec%7Bv%7D_k%20%3D%20%5Cvec%7Bp%7D_k%20-%20%5Cvec%7Bq%7D_k).  This basic form is used to describe all stochastic models that MASTER handles, and the first step in performing such a simulation is always the expression of a model in this form.
+
+In addition to a basic understanding of this model framework, it is important that the user also be familiar with the nomenclature MASTER uses to describe populations, reactions and moments.  This is described in the sections below.
 
 ### Populations and Population Types
 
