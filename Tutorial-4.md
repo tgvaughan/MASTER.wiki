@@ -20,6 +20,50 @@ The backward-time migration rate ![m_ij](http://latex.codecogs.com/gif.latex?%5C
 
 ## Complete input file
 
+```xml
+<beast version='2.0' namespace='master.beast:beast.core.parameter'>
+    <run spec='InheritanceTrajectory'
+         verbosity='2'>
+        
+        <model spec='InheritanceModel'>
+            <populationType spec='PopulationType' typeName='X' id='X' dim="2"/>
+
+            <reactionGroup spec='InheritanceReactionGroup' reactionGroupName='Coalescence'>
+	      <reaction spec='InheritanceReaction' rate="1.0">
+                2X[0]:1 -> X[0]:1
+	      </reaction>
+	      <reaction spec='InheritanceReaction' rate="1.0">
+                2X[1]:1 -> X[1]:1
+	      </reaction>
+            </reactionGroup>
+
+            <reactionGroup spec='InheritanceReactionGroup' reactionGroupName='Migration'>
+	      <reaction spec='InheritanceReaction' rate="1.0">
+                X[0] -> X[1]
+	      </reaction>
+	      <reaction spec='InheritanceReaction' rate="1.0">
+                X[1] -> X[0]
+	      </reaction>
+            </reactionGroup>
+
+        </model>                
+
+        <initialState spec='InitState'>
+	  <lineageSeedMultiple spec='MultipleIndividuals' copies="20" time="0.0">
+	    <population spec='Population' type='@X' location="1"/>
+	  </lineageSeedMultiple>
+	  <lineageSeedMultiple spec='MultipleIndividuals' copies="20" time="0.2">
+	    <population spec='Population' type='@X' location="0"/>
+	  </lineageSeedMultiple>
+        </initialState>
+        
+        <lineageEndCondition spec='LineageEndCondition' nLineages="1"/>
+                
+        <output spec='NexusOutput' fileName='StructuredCoalescentTree_out.nexus' reverseTime="true"/>
+    </run>
+</beast>
+```
+
 # Visualization
 
 [[images/StructuredCoalescentTree_out.png]]
