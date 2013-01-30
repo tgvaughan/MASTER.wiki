@@ -69,6 +69,8 @@ Usage
 
 The overall usage pattern of 
 
+[[images/usage.png]]
+
 General concepts
 ----------------
 
