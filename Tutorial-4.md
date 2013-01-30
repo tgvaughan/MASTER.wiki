@@ -50,7 +50,10 @@ Be aware that the `time` attributes belong to the `<lineageSeedMultiple>` (or `<
 
 ## End condition
 
-In the previous tutorial, we used a `<lineageEndCondition>` element to cause the simulation to stop once the number of extant lineages reached zero.  In the case of coalescent tree simulation, things stop becoming interesting when the MRCA (most recent common ancestor) is reached.  
+In the previous tutorial, we used a `<lineageEndCondition>` element to cause the simulation to stop once the number of extant lineages reached zero.  In the case of coalescent tree simulation, things stop becoming interesting when the MRCA (most recent common ancestor) is reached.  We thus include an end condition which fires when the number of extant lineages reaches 1.
+```xml
+<lineageEndCondition spec='LineageEndCondition' nLineages="1"/>
+```
 
 ## Output
 
