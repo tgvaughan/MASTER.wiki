@@ -18,9 +18,37 @@ The MASTER specification of this model is almost identical from a structural sta
 
 ## Model
 
+The translation of the reaction scheme above into an [[InheritanceModel|model (inheritance)]] block proceeds primarily as in previous tutorials.  There is however a complication due to the fact that the Markovian process which simulates the tree operates in reverse time.  This means that the tree is built starting at the leaves and finishing at the root.  The complication arises because MASTER's default assignment of parent/child relationships between reactants and products only generates tree-like structures in the forward-time direction - from root to tips.  Thus, this default assignment will not work here.
 
+To get around this, we must explicitly specify which reactant is a parent of which child.  This is done by appending strings of the form ":ID" where ID is an integer to each of the reactants and products in the reaction descriptor.  Reactants and products having the same ID are assumed to have a parent/child relationship.  In the coalescent process (the first reaction above), we achieve the desired relationship easily by appending ":1" to all population specifiers in each of the reactions.  This has the effect of ensuring MASTER knows that the product lineage is the "child" of _both_ reactant lineages.
+```xml
+<reactionGroup spec='InheritanceReactionGroup' reactionGroupName='Coalescence'>
+    <reaction spec='InheritanceReaction' rate="1.0">
+        2L[0]:1 -> L[0]:1
+    </reaction>
+    <reaction spec='InheritanceReaction' rate="1.0">
+        2L[1]:1 -> L[1]:1
+    </reaction>
+</reactionGroup>
+```
+No explicit inheritance relationship needs to be specified for the migration reactions, as the default assignment (individuals with like types share a lineage) produces the desired relationship in that case.
+
+## Initial state
+
+```xml
+<initialState spec='InitState'>
+    <lineageSeedMultiple spec='MultipleIndividuals' copies="20" time="0.0">
+        <population spec='Population' type='@L' location="1"/>
+    </lineageSeedMultiple>
+    <lineageSeedMultiple spec='MultipleIndividuals' copies="20" time="0.2">
+        <population spec='Population' type='@L' location="0"/>
+    </lineageSeedMultiple>
+</initialState>
+```
 
 ## End condition
+
+In the previous tutorial, we used a `<lineageEndCondition>` element to cause the simulation to stop once the number of extant lineages reached zero.
 
 ## Output
 
