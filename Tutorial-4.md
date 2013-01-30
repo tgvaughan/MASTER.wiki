@@ -35,6 +35,7 @@ No explicit inheritance relationship needs to be specified for the migration rea
 
 ## Initial state
 
+The initial state for this calculation is entirely made up of lineage seeds.  Unlike in the previous tutorial, however, we will here make use of MASTER's ability to seed lineages at different times to allow us to simulate trees conditional on non-contemporaneously sampled tips.  Additionally, we use `<lineageSeedMultiple>` elements to specify the addition of many lineages of the same population type and location simultaneously.
 ```xml
 <initialState spec='InitState'>
     <lineageSeedMultiple spec='MultipleIndividuals' copies="20" time="0.0">
@@ -45,12 +46,19 @@ No explicit inheritance relationship needs to be specified for the migration rea
     </lineageSeedMultiple>
 </initialState>
 ```
+Be aware that the `time` attributes belong to the `<lineageSeedMultiple>` (or `<lineageSeed>`) elements and _not_ the `<population>` elements.
 
 ## End condition
 
-In the previous tutorial, we used a `<lineageEndCondition>` element to cause the simulation to stop once the number of extant lineages reached zero.
+In the previous tutorial, we used a `<lineageEndCondition>` element to cause the simulation to stop once the number of extant lineages reached zero.  In the case of coalescent tree simulation, things stop becoming interesting when the MRCA (most recent common ancestor) is reached.  
 
 ## Output
+
+```xml
+<output spec='NexusOutput'
+        fileName='StructuredCoalescentTree_out.nexus'
+        reverseTime="true"/>
+```
 
 ## Complete input file
 
