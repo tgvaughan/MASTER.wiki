@@ -94,7 +94,59 @@ is the probability that the sizes of the populations constituting the
 system are equal to the elements of
 ![n](http://latex.codecogs.com/gif.latex?%5Cvec%7Bn%7D) at time t, and
 
-![T_k(n)](http://latex.codecogs.com/gif.latex?T_k%28%5Cvec%7Bn%7D%29%3D%5Clambda_k%5Cprod_i%5Cfrac%7Bn_i%21%7D%7B%28n_i-q_i%29%21%7D)
+![T_k(n)](http://latex.codecogs.com/gif.latex?T_k%28%5Cvec%7Bn%7D%29%3D%5Clambda_k%5Cprod_i%5Cfrac%7Bn_i%21%7D%7B%28n_i-q_i%29%21%7D).
+
+is the _propensity_ with which a reaction k occurs.
+
+### Populations and Population Types
+
+In MASTER, a _population_ refers to a group of indistinguishable
+individuals whose state at a particular time is to be recorded as a
+single integer specifying the total number of those individuals.  At
+the most basic level, this is all you need to know.  However, if
+you're ever going to be considering models involving more than a very
+small handful of such populations, please continue reading.
+
+Fundamentally, MASTER deals with groups of populations it refers to as
+_population types_. Each type is associated with a unique name.  This
+name can be any single-word string, but by convention is usually a
+single capital letter. Each population type can be associated with an
+arbitrary number of actual populations.  These can be thought of as
+sub-populations or demes.  MASTER allows these populations to be
+arranged in an n-dimensional array.  A population type is completely
+specified by both its name and the dimension of the array of
+populations it contains.  The featureless (or "scalar") population
+referred to in the previous paragraph is simply a population type
+containing a single deme.
+
+### Reactions and Reaction Groups
+
+Just as populations are bundled into types, so reactions---the
+individual components of the stochastic models we consider---are
+brought together into _reaction groups_.  Each reaction group has a
+unique name and may contain one or more individual reactions.  The
+point of this is to allow large numbers of very similar reactions such
+as migrations between individual demes to be logically grouped
+together so as to make the model specification more readable.
+
+Just as for populations, it is possible to specify a single named
+_reaction_, although internally it is represented by a reaction group
+containing only that reaction.
+
+
+### Moments and Moment Groups
+
+In many instances, the goal of stochastic simulation is not to produce
+representative population size histories, but to estimate moments of
+the population sizes such as the means, variances and covariances.
+Unlike individual trajectories, these are quantities which can be
+directly compared with experimental data.
+
+MASTER allows one to estimate the mean and variance of any product of
+population sizes.  Sums of these products can also be estimated.  A
+single product is referred to as a _moment_.  A collection of these
+can be grouped together into a _moment group_. Elements of a group can
+be estimated and recorded independently, or summed together.
 
 
 Input file format
