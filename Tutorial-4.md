@@ -2,9 +2,15 @@ In this tutorial we delve into some of the more advanced aspects of inheritance 
 
 An extension of Kingman's coalescent, the structured coalescent gives the probability density of phylogenetic trees conditional on the number, location and time of the sampled lineage tips.  Trees can be drawn from this probability distribution via a backward-time continuous time Markov process.
 
+We set this up by considering a structured population of surviving lineages, with members of an individual lineage within deme i labeled ![L_i](http://latex.codecogs.com/gif.latex?%5Cinline%20L_i).  The reverse-time Markov process involves a pair of reactions. The first describes a coalescent process between two lineages in the same deme:
+
 ![Coalescence](http://latex.codecogs.com/gif.latex?2L_i%20%5Coverset%7B%5Cchi_i%7D%7B%5Clongrightarrow%7DL_i)
 
+The coalescent rate ![chi_i](http://latex.codecogs.com/gif.latex?%5Cinline%20%5Cchi_i) is inversely proportional to the total number of individuals (not lineages) contained in that deme and is assumed here to be constant.  The second reaction describes a backward-time migration event where a lineage in deme i moves to deme j.
+
 ![Migration](http://latex.codecogs.com/gif.latex?L_i%20%5Coverset%7Bm_%7Bij%7D%7D%7B%5Clongrightarrow%7D%20L_j)
+
+The backward-time migration rate ![m_ij](http://latex.codecogs.com/gif.latex?%5Cinline%20m_%7Bij%7D) is directly related to the forward-time migration rate between these two demes.
 
 # Input file
 
