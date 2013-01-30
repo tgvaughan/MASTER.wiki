@@ -102,9 +102,11 @@ system are equal to the elements of
 
 ![T_k(n)](http://latex.codecogs.com/gif.latex?T_k%28%5Cvec%7Bn%7D%29%3D%5Clambda_k%5Cprod_i%5Cfrac%7Bn_%7Bi%2Ck%7D%21%7D%7B%28n_%7Bi%2Ck%7D-q_%7Bi%2Ck%7D%29%21%7D)
 
-is the _propensity_ with which a reaction k occurs.  The variables ![lambda_k](http://latex.codecogs.com/gif.latex?%5Cinline%20%5Clambda_k), ![q_k](http://latex.codecogs.com/gif.latex?%5Cinline%20%5Cvec%7Bq%7D_k) and ![v_k](http://latex.codecogs.com/gif.latex?%5Cinline%20%5Cvec%7Bv%7D_k) are the reaction rate constant, the reactant vector and the reaction state transition vector.  The rate constant fixes the rate at which a reaction contributes to the dynamics *per available reactant permutation*.  The reactant vector specifies the number of individuals contributing to the reaction from each population, and the state transition vector determines the effect that a single reaction event will have on the system state: i.e., ![np=n+v_k](http://latex.codecogs.com/gif.latex?%5Cinline%20%5Cvec%7Bn%7D%27%20%3D%20%5Cvec%7Bn%7D%20&plus;%20%5Cvec%7Bv_k%7D) immediately following a reaction of type k.
+is the _propensity_ with which a reaction k occurs.  The variables ![lambda_k](http://latex.codecogs.com/gif.latex?%5Cinline%20%5Clambda_k), ![q_k](http://latex.codecogs.com/gif.latex?%5Cinline%20%5Cvec%7Bq%7D_k) and ![v_k](http://latex.codecogs.com/gif.latex?%5Cinline%20%5Cvec%7Bv%7D_k) are the reaction rate constant, the reactant vector and the reaction state transition vector.  The rate constant fixes the rate at which a reaction contributes to the dynamics *per available reactant permutation*.  The reactant vector specifies the number of individuals contributing to the reaction from each population, and the state transition vector determines the effect that a single reaction event will have on the system state: i.e., ![np=n+v_k](http://latex.codecogs.com/gif.latex?%5Cinline%20%5Cvec%7Bn%7D%27%20%3D%20%5Cvec%7Bn%7D%20&plus;%20%5Cvec%7Bv_k%7D) immediately following a reaction of type k.  Together, these variables completely specify a reaction.  They can be expressed succinctly using the notation of chemical kinetics:
 
+![reaction](http://latex.codecogs.com/gif.latex?%5Csum_i%20q_%7Bi%2Ck%7DX_i%20%5Coverset%7B%5Clambda_k%7D%7B%5Clongrightarrow%7D%5Csum_jp_%7Bj%2Ck%7DX_j)
 
+with the understanding that ![v_k=p_k-q_k](http://latex.codecogs.com/gif.latex?%5Cinline%20%5Cvec%7Bv%7D_k%20%3D%20%5Cvec%7Bp%7D_k%20-%20%5Cvec%7Bq%7D_k).
 
 ### Populations and Population Types
 
