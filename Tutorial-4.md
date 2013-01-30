@@ -14,6 +14,8 @@ The backward-time migration rate ![m_ij](http://latex.codecogs.com/gif.latex?%5C
 
 # Input file
 
+The MASTER specification of this model is structurally identical to that in the [[previous tutorial|tutorial 3]].
+
 ## Model
 
 ## End condition
