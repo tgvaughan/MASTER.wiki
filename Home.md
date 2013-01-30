@@ -86,7 +86,7 @@ As mentioned above, the models which MASTER deals with are those
 stochastic population dynamics models which can be expressed in terms
 of the following Chemical Master Equation (CME):
 
-![CME](http://latex.codecogs.com/gif.latex?%5Cfrac%7B%5Cpartial%7D%7B%5Cpartial%20t%7DP%28%5Cvec%7Bn%7D%2Ct%29%3D%5Csum_k%5Cleft%5BT_k%28%5Cvec%7Bn%7D-%5Cvec%7Bv%7D_k%29%20-%20T_k%28%5Cvec%20n%29P%28%5Cvec%7Bn%7D%2Ct%29%20%5Cright%20%5D)
+![CME](http://latex.codecogs.com/gif.latex?%5Cfrac%7B%5Cpartial%7D%7B%5Cpartial%20t%7DP%28%5Cvec%7Bn%7D%2Ct%29%3D%5Csum_k%5Cleft%5BT_k%28%5Cvec%7Bn%7D-%5Cvec%7Bv%7D_k%29P%28%5Cvec%7Bn%7D-%5Cvec%7Bv%7D_k%29%20-%20T_k%28%5Cvec%20n%29P%28%5Cvec%7Bn%7D%2Ct%29%20%5Cright%20%5D)
 
 where
 ![P(n,t)](http://latex.codecogs.com/gif.latex?%5Cinline%20P%28%5Cvec%7Bn%7D%2Ct%29)
