@@ -67,7 +67,7 @@ An equally important ingredient in specifying the details of the simulation is t
     <populationSize spec='PopulationSize' population="@X" size='1'/>
 </initialState>
 ```
-Note that a `population` attribute is used to specify the particular population that the size refers to.  In this case, we have used a BEAST reference to the population element given earlier in the XML.  Such references are made up of an "@" followed by the BEAST ID of the element we're referring to, which in this case is "X".
+Note that a `population` attribute is used to specify the particular population that the size refers to.  In this case, we have used a BEAST reference to the [[population]] element given earlier in the XML.  Such references are made up of an "@" followed by the BEAST ID of the element we're referring to, which in this case is "X".
 
 Note that populations not explicitly set to an initial value will be implicitly assumed to have an initial value of zero.
 
