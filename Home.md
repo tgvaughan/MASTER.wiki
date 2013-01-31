@@ -183,8 +183,7 @@ and end with the closing element tag `</beast>`.  This outermost element must co
 The value of the attribute `spec` determines which type of simulation
 to run. There are currently 5 distinct simulation types.  While the
 overall format of the simulation specification is very similar for
-each type, there are differences.  We will therefore introduce each
-separately in the following pages:
+each type, there are differences.  The links below are to pages describing the details of the specification format for each simulation type.
 
 1. [[Trajectory specification]] - single population size simulations
 2. [[Ensemble specification]] - multiple population size simulations
@@ -198,6 +197,8 @@ simulations
 
 Tutorials
 =========
+
+The tutorials below introduce the major features of MASTER.  This should be the starting point for novice users once the software itself has been downloaded and installed, as per the instructions on the [main page](http://tgvaughan.github.com/MASTER).  They are presented in order of increasing complexity, with later tutorials assuming that the user has read through the previous tutorials.
 
 * [[Tutorial 1]]: Simulating dynamics under a stochastic logistic model.
   _(Basic usage and output processing.)_
@@ -213,4 +214,7 @@ Tutorials
 * [[Tutorial 4]]: Structured coalescent trees.  (Explicit inheritance
   relationship specification, reverse-time output.)
 
+Acknowledgements
+================
 
+Development, both previous and ongoing, of MASTER is only possible due to the generous funding provided by the [Allan Wilson Centre for Molecular Ecology and Evolution](http://www.allanwilsoncentre.ac.nz/).
