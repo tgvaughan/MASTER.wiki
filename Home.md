@@ -217,4 +217,6 @@ The tutorials below introduce the major features of MASTER.  This should be the 
 Acknowledgements
 ================
 
-Development, both previous and ongoing, of MASTER is only possible due to the generous funding provided by the [Allan Wilson Centre for Molecular Ecology and Evolution](http://www.allanwilsoncentre.ac.nz/).
+<img align="right" src="images/AWC_logo.png"/>
+<p>Development, both previous and ongoing, of MASTER is only possible due to the generous funding provided by the <a href="http://www.allanwilsoncentre.ac.nz/">Allan Wilson Centre for Molecular Ecology and Evolution</a>.</p>
+
