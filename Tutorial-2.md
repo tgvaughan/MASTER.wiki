@@ -25,7 +25,7 @@ For brevity, we focus here on the special case of 2 demes.  However, the present
 
 # Input file specification
 
-As in the previous tutorial, we begin by specifying the overall type of calculation we would like MASTER to perform.  In this case, we intend to estimate moments of the population sizes by averaging functions of these sizes over many independent stochastic simulations.  MASTER provides a specific calculation type for this purpose: the `EnsembleSummary`.  It is specified using the following `<run>` element, which is contained within the `<beast>` element exactly as before.
+As in the previous tutorial, we begin by specifying the overall type of calculation we would like MASTER to perform.  In this case, we intend to estimate moments of the population sizes by averaging functions of these sizes over many independent stochastic simulations.  MASTER provides a specific calculation type for this purpose: the [[EnsembleSummary|EnsembleSummary specification]].  It is specified using the following `<run>` element, which is contained within the `<beast>` element exactly as before.
 ```xml
 <beast version='2.0' namespace='master.beast:beast.core.parameter'>    
   <run spec='EnsembleSummary'
@@ -36,11 +36,11 @@ As in the previous tutorial, we begin by specifying the overall type of calculat
   </run>
 </beast>
 ```
-When specifying an `EnsembleSummary`, the `<run>` element must be given two additional attributes in addition to `simulationTime`.  The first, `nSamples` is used to specify the number of evenly spaced time points at which the population sizes will be recorded and moments will be estimated.  The second, `nTraj`, specifies the number of statistically independent simulations to perform.
+When specifying an [[EnsembleSummary|EnsembleSummary specification]], the `<run>` element must be given two additional attributes in addition to `simulationTime`.  The first, `nSamples` is used to specify the number of evenly spaced time points at which the population sizes will be recorded and moments will be estimated.  The second, `nTraj`, specifies the number of statistically independent simulations to perform.
 
 ## Model
 
-Translating the reaction scheme above into a `<model>` element for inclusion in the `<run>` element above is slightly different to that presented in [[tutorial 1]] due to the population structure.  The first difference is that rather than specifying the constituent populations individually using `<population>` elements, we define a population *type*:
+Translating the reaction scheme above into a [[model]] element for inclusion in the `<run>` element above is slightly different to that presented in [[tutorial 1]] due to the population structure.  The first difference is that rather than specifying the constituent populations individually using [[population]] elements, we define a population *type*:
 ```xml
     <model spec='Model' id='model'>
       <populationType spec='PopulationType' typeName='X' dim='2' id='X'/>
@@ -49,7 +49,7 @@ Translating the reaction scheme above into a `<model>` element for inclusion in 
 ```
 In place of the `populationName` attribute this has a `typeName` attribute.  Additionally, it has a `dim` attribute which specifies the number and arrangement of distinct populations within this type.  In this case we are interested only in 2 demes, so we set the value of this attribute accordingly.
 
-We also use a slightly different means of specifying reactions.  Rather than individual `<reaction>` elements, we group similar reactions together using `<reactionGroup>` elements.  For example, we use the following to specify the two possible migration reactions:
+We also use a slightly different means of specifying reactions.  Rather than individual [[reaction]] elements, we group similar reactions together using [[reactionGroup]] elements.  For example, we use the following to specify the two possible migration reactions:
 ```xml
 <reactionGroup spec='ReactionGroup' reactionGroupName="Migration">	
   <reaction spec='Reaction' rate="0.1">
@@ -60,13 +60,13 @@ We also use a slightly different means of specifying reactions.  Rather than ind
   </reaction>
 </reactionGroup>
 ```
-Each reaction group contains one or more `<reaction>` elements.  Note that it is not necessary to give each of these elements a `reactionName` attribute, as the group is named as a whole.  Each `<reaction>` element contains a single reaction, specified just as in [[tutorial 1]].  A minor difference in this case, however, is that each reactant and product must contain *both* a population type name and a location/deme index.  As we have specified that X contains only two demes, valid indices are 0 and 1.
+Each reaction group contains one or more [[reaction]] elements.  Note that it is not necessary to give each of these elements a `reactionName` attribute, as the group is named as a whole.  Each [[reaction]] element contains a single reaction, specified just as in [[tutorial 1]].  A minor difference in this case, however, is that each reactant and product must contain *both* a population type name and a location/deme index.  As we have specified that X contains only two demes, valid indices are 0 and 1.
 
-Our model specification is complete once this `<reactionGroup>` element and those specifying the birth and death processes described above are added to the `<model>` element.
+Our model specification is complete once this [[reactionGroup]] element and those specifying the birth and death processes described above are added to the [[model]] element.
 
 ## Initial state
 
-Likewise, the initial state specification is also subtly different than in the previous tutorial.  In that case, the population whose size is to be set to a non-zero could be specified using a `population` attribute and embedding a reference to the `<population>` element in the model specification.  In this case, we must instead use a new `<population>` element so that the specific location of that population within the type can be specified.
+Likewise, the initial state specification is also subtly different than in the previous tutorial.  In that case, the population whose size is to be set to a non-zero could be specified using a `population` attribute and embedding a reference to the [[population]] element in the model specification.  In this case, we must instead use a new [[population]] element so that the specific location of that population within the type can be specified.
 ```xml
 <initialState spec='InitState'>
   <populationSize spec='PopulationSize' size='1'>
@@ -88,7 +88,7 @@ The initial state chosen above is likely to frequently lead to a premature extin
   <population spec='Population' type='@X' location='1'/>
 </populationEndCondition>
 ```
-Here we have stated that the calculation of a given trajectory must be stopped if ever the sum of the sizes of the populations specified by the included `<population>` elements is found to be less than or equal to 0.  (Setting the `exceedCondition` attribute to "true" causes the direction of the inequality to be reversed.)  Exactly what occurs when the condition is met is specified by the `isRejection` element which, if set to true as is the case here, causes the partially completed trajectory to be completely discarded.  This is the only option for `EnsembleSummary` calculations.  For `Trajectory` and `Ensemble` calculations, however, partially complete trajectories can be included in the output by setting `isRejection="false"`.
+Here we have stated that the calculation of a given trajectory must be stopped if ever the sum of the sizes of the populations specified by the included `<population>` elements is found to be less than or equal to 0.  (Setting the `exceedCondition` attribute to "true" causes the direction of the inequality to be reversed.)  Exactly what occurs when the condition is met is specified by the `isRejection` element which, if set to true as is the case here, causes the partially completed trajectory to be completely discarded.  This is the only option for [[EnsembleSummary|EnsembleSummary specification]] calculations.  For [[Trajectory|Trajectory specification]] and [[Ensemble|Ensemble specification]] calculations, however, partially complete trajectories can be included in the output by setting `isRejection="false"`.
 
 ## Moments
 
