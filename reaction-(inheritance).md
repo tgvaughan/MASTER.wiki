@@ -28,5 +28,5 @@ If the `:ID`s are omitted from the individual specifiers, the following "greedy"
 
 1. Select the first reactant individual, naming it R.
 2. Assign all product individuals having the same population type as R to be children of R.
-3. If unprocessed reactants remain, set R to be the next reactant and go back to 1.
+3. If unprocessed reactants remain, set R to be the next reactant and go back to 2.
 4. End.
