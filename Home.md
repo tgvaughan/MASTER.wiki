@@ -208,11 +208,11 @@ The tutorials below introduce the major features of MASTER.  This should be the 
   structured populations, end conditions.)_
 
 * [[Tutorial 3]]: Simulating an infection transmission tree from an
-  epidemic model.  (Inheritance graph simulation, inheritance graph
-  output.)
+  epidemic model.  _(Inheritance graph simulation, inheritance graph
+  output.)_
 
-* [[Tutorial 4]]: Structured coalescent trees.  (Explicit inheritance
-  relationship specification, reverse-time output.)
+* [[Tutorial 4]]: Structured coalescent trees.  _(Explicit inheritance
+  relationship specification, reverse-time output.)_
 
 Acknowledgements
 ================
