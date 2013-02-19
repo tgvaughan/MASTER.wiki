@@ -15,11 +15,11 @@ These models come under the broad heading of continuous time discrete
 state Markovian models.  Specifically, MASTER can simulate the
 dynamics of processes which can be described in terms of a particular
 kind of birth-death master equation known as the Chemical (or
-Combinatoric) Master Equation (CME).  Additionally, trees and networks
-can be simulated under the same models.  Simulations are specified in
-a human-readable XML syntax and can be performed using a variety of
-simulation algorithms.  The results of simulations are stored in
-highly portable JSON, Newick and NEXUS formats.
+Combinatoric) Master Equation (CME).  Importantly, trees and networks
+can be simultaneously simulated under the same models.  Simulations are
+specified in a human-readable XML syntax and can be performed using a
+variety of simulation algorithms.  The results of simulations are stored
+in highly portable JSON, Newick and NEXUS formats.
 
 MASTER is an add-on to the [BEAST
 2](http://beast2.cs.auckland.ac.nz/index.php/Main_Page) open source
@@ -32,9 +32,9 @@ Should I use MASTER?
 In deciding whether to use MASTER for a particular problem one should
 consider the goals that it sets out to achieve, which are as follows.
 
-1. To be a _versitile_ simulator for the study of continuous time
+1. To be a _versatile_ simulator for the study of continuous time
 stochastic population dynamics models and trees/networks
-generated. under these models.
+generated under these models.
 2. To enable _easy distribution_ of simulation specifications in an
 easy-to-read format.
 3. To be _extensible_: it should be possible to add new simulation
@@ -46,10 +46,10 @@ as the previous goals can still be met.
 
 The question of whether to use MASTER then boils down to a question of
 how well the goals above align with your own.  Generally speaking, if
-you need to quickly assemble simulations from a variety of different
-continuous-time stochastic population dynamics models and want to
-retain the ability to easily modify the model structure, you may find
-MASTER useful.
+you need to quickly assemble simulations of population sizes and/or genealogies
+from a variety of different continuous-time stochastic population dynamics
+models and want to retain the ability to easily modify the model structure,
+you may find MASTER useful.
 
 On the other hand, if your goal is to perform simulations under a
 _single_ model and computational efficiency is the primary concern, it
