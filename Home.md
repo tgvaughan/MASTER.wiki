@@ -148,7 +148,7 @@ containing only that reaction.
 
 ### Moments and Moment Groups
 
-In many instances, the goal of stochastic simulation is not to produce
+In some instances, the goal of stochastic simulation is not to produce
 representative population size histories, but to estimate moments of
 the population sizes such as the means, variances and covariances.
 Unlike individual trajectories, these are quantities which can be
