@@ -1,6 +1,6 @@
-Each MASTER simulation invokes the use of a particular "stepper": an algorithm for stochastically incrementing the system state.  (This is an abstraction of the concept of a stochastic integrator to include algorithms which increment the state by a well-defined amount but increment the time by an unknown amount.)
+Each MASTER simulation invokes the use of a particular "stepper": an algorithm for stochastically incrementing the system state.  (This is an abstraction of the concept of a stochastic integrator to include algorithms which increment the state by a well-defined amount but increment the time by an unknown amount.)  The stepper is set by use of a `<stepper>` element.
 
-The stepper is set by use of a `<stepper>` element.  MASTER currently implements three distinct stochastic steppers: the original stochastic simulation algorithm or SSA (Gillespie, J. Comp. Phys. 22:403, 1976), tau-leaping (Gillespie, J. Chem. Phys. 115:1716, 2001) and step anticipation tau-leaping or SAL (Sehl et al., J. Comp. Biol. 16:1195, 2009).  Use of the original SSA can be specified in the following way:
+In the case of calculations performing lineage tracking, the stepper cannot be changed as we currently implement only one algorithm for this.  For other calculations, however, MASTER currently implements three distinct stochastic steppers: the original stochastic simulation algorithm or SSA (Gillespie, J. Comp. Phys. 22:403, 1976), tau-leaping (Gillespie, J. Chem. Phys. 115:1716, 2001) and step anticipation tau-leaping or SAL (Sehl et al., J. Comp. Biol. 16:1195, 2009).  Use of the original SSA can be specified in the following way:
 
 ```xml
     <stepper spec='GillespieStepper' />
