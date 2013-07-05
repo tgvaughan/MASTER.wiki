@@ -17,7 +17,7 @@ An `InheritanceTrajectory` simulation is similar to a `Trajectory` simulation, b
 
       <!-- Lineage End Conditions -->
 
-      <!-- Lineage Filters -->
+      <!-- Post-processors -->
 
       <!-- Outputs-->
 
@@ -37,7 +37,7 @@ The following elements are described in detail on their own pages:
 * [[Initial State|initialState]]
 * [[Population End Conditions|populationEndCondition]]
 * [[Lineage End Conditions|lineageEndCondition]]
-* [[Lineage Filters|lineageFilter]]
+* [[Post-processors|postProcessor]]
 * [[Outputs|output]]
 
 Note that only the model and initial state are absolutely mandatory - all other elements and attributes are optional.  However, certain combinations of elements and attributes do not make sense.  In particular, an error will be raised if `simulationTime` is unspecified and no end conditions are included, as this will result in an unending calculation.  Additionally, while it is possible to specify no output elements, there is no point to performing the calculation if at least one is not included.
