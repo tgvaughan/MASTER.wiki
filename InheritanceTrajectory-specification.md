@@ -17,6 +17,8 @@ An `InheritanceTrajectory` simulation is similar to a `Trajectory` simulation, b
 
       <!-- Lineage End Conditions -->
 
+      <!-- Leaf-count End Conditions -->
+
       <!-- Inheritance Post-Processors -->
 
       <!-- Outputs-->
@@ -37,6 +39,7 @@ The following elements are described in detail on their own pages:
 * [[Initial State|initialState]]
 * [[Population End Conditions|populationEndCondition]]
 * [[Lineage End Conditions|lineageEndCondition]]
+* [[Leaf-count End Conditions|leafCountEndCondition]]
 * [[Inheritance Post-Processors|inheritancePostProcessor]]
 * [[Outputs|output]]
 

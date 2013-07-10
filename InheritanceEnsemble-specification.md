@@ -18,6 +18,8 @@ The `InheritanceEnsemble` simulation is a trivial extension to the [[Inheritance
 
       <!-- Lineage End Conditions -->
 
+      <!-- Leaf-count End Conditions -->
+
       <!-- Inheritance Post-Processors -->
 
       <!-- Outputs-->
@@ -40,6 +42,7 @@ The following elements are described in detail on their own pages:
 * [[Initial State|initialState]]
 * [[Population End conditions|populationEndCondition]]
 * [[Lineage End Conditions|lineageEndCondition]]
+* [[Leaf-count End Conditions|leafCountEndCondition]]
 * [[Inheritance Post-Processors|inheritancePostProcessor]]
 * [[Outputs|output]]
 
