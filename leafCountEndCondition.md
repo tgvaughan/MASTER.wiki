@@ -9,4 +9,4 @@ The `<leafCountEndCondition>` element(s) can be used to terminate an [[Inheritan
 
 The `nLeaves` attribute specifies the number of terminal nodes at which the simulation will stop.
 
-If the optional `includeExtant` (default "false") is "true", this number includes the number of extant lineages, ensuring the resulting graph has exactly that many leaves following truncation of these lineages.  The default value of "false" is useful because often it is the number of leaves produced as a result of stochastic events which one needs to condition on.  In this case, it may be desirable to apply the [[LineageFilter]] post-processor to remove non-reaction leaves.
+If the optional `includeExtant` (default "false") is "true", the number compared to `nLeaves` will include the number of extant lineages, ensuring the resulting graph has exactly that many leaves following truncation of these lineages.  The default value is "false" because more often it is the number of leaves produced as a result of stochastic events which one needs to condition on.  In this case, it is probably desirable to include a [[LineageFilter]] post-processor to remove non-reaction leaves.
