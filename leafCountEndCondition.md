@@ -1,4 +1,4 @@
-The `<leafCountEndCondition>` element(s) can be used to terminate an [[InheritanceTrajectory-specification]] or a member of an [[InheritanceEnsemble-specification]] when a particular number of leaf (terminal) nodes has been generated.  The element has the following form:
+The `<leafCountEndCondition>` element(s) can be used to terminate an [[InheritanceTrajectory|InheritanceTrajectory-specification]] or a member of an [[InheritanceEnsemble|InheritanceEnsemble-specification]] when a particular number of leaf (terminal) nodes has been generated.  The element has the following form:
 
 ```xml
     <leafCountEndCondition spec='LeafCountEndCondition'
