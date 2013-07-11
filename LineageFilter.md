@@ -11,7 +11,7 @@ This is an [[inheritancePostProcessor]] which removes (or annotates) inheritance
         markAnnotation="STRING" />
 ```
 
-One (and only one) of the first two attributes, `reactionName` and `populationName` must be specified.  The value is used to select leaf nodes of the inheritance traph.  If `reactionName` is specified, the special value `NONE` may be used to select leaf nodes which do not correspond to a reaction event.  (Such nodes are generated when the `simulationTime` of an [[InheritanceTrajectory]] or [[InheritanceEnsemble]] is reached and lineages still remain in the simulation.)
+One (and only one) of the first two attributes, `reactionName` and `populationName` must be specified.  The value is used to select leaf nodes of the inheritance traph.  If `reactionName` is specified, the special value `NONE` may be used to select leaf nodes which do not correspond to a reaction event.  (Such nodes are generated when the `simulationTime` of an [[InheritanceTrajectory|InheritanceTrajectory-specification]] or [[InheritanceEnsemble|InheritanceEnsemble-specification]] is reached and lineages still remain in the simulation.)
 
 The optional `reverseTime` attribute specifies the direction in which the tree is read (just as in the NEXUS and Newick [[output]] elements) and thus the nodes which are interpreted as the "leaves".  The default value of "false" causes the filter to interpret the final nodes generated on each lineage in the simulation as being the leaves.  For backward-time models such as the coalescent, however, the value "true" should be used.
 
