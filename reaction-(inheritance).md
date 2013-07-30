@@ -5,6 +5,7 @@ The `<reaction>` element in an inheritance model has the following form, which i
               reactionName='STRING'
               rate='DOUBLE'>
       <!-- Inheritance reaction string -->
+      <!-- Optional range elements -->
     </reaction>
 ```
 
@@ -30,3 +31,5 @@ If the `:ID`s are omitted from the individual specifiers, the following "greedy"
 2. Assign all product individuals having the same population type as R to be children of R.
 3. If unprocessed reactants remain, set R to be the next reactant and go back to 2.
 4. End.
+
+Finally, one or more optional [[range]] elements can be included within <reaction> to specify multiple reactions between individuals in different locations. This can dramatically simplify the specification of complex reaction networks.
