@@ -219,5 +219,5 @@ Acknowledgements
 
 [[images/AWC_logo.png]]
 
-Development of MASTER has only possible due to the generous support of the [Allan Wilson Centre for Molecular Ecology and Evolution](http://www.allanwilsoncentre.ac.nz/).
+Development of MASTER is generously supported by the [Allan Wilson Centre for Molecular Ecology and Evolution](http://www.allanwilsoncentre.ac.nz/).
                                           
