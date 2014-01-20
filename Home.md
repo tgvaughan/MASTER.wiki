@@ -21,10 +21,9 @@ specified in a human-readable XML syntax and can be performed using a
 variety of simulation algorithms.  The results of simulations are stored
 in highly portable JSON, Newick and NEXUS formats.
 
-MASTER is an add-on to the [BEAST
-2](http://beast2.cs.auckland.ac.nz/index.php/Main_Page) open source
-phylogenetic inference package.  For ease of use, however, it is
-currently distributed in a stand-alone form.
+MASTER is an add-on to the [BEAST 2](http://www.beast2.org) open
+source phylogenetic inference package.  For ease of use, however, it
+is currently distributed in a stand-alone form.
 
 Should I use MASTER?
 --------------------
@@ -46,10 +45,10 @@ as the previous goals can still be met.
 
 The question of whether to use MASTER then boils down to a question of
 how well the goals above align with your own.  Generally speaking, if
-you need to quickly assemble simulations of population sizes and/or genealogies
-from a variety of different continuous-time stochastic population dynamics
-models and want to retain the ability to easily modify the model structure,
-you may find MASTER useful.
+you need to quickly assemble simulations of population sizes and/or
+genealogies from a variety of different continuous-time stochastic
+population dynamics models and want to retain the ability to easily
+modify the model structure, you may find MASTER useful.
 
 On the other hand, if your goal is to perform simulations under a
 _single_ model and computational efficiency is the primary concern, it
@@ -166,7 +165,7 @@ Input file format
 
 This section is the entry point to the wiki pages which describe the details of the XML input format used to specify MASTER simulations.  These pages are primarily intended to serve as a reference, so you shouldn't worry too much about reading them in detail until you've completed reading/working through the tutorials.  That said, it is important to understand the structure of the input file at the coarsest level.
 
-MASTER inherits its XML format from [BEAST 2](http://code.google.com/p/beast2/).  Every MASTER XML file must therefore begin with
+MASTER inherits its XML format from [BEAST 2](http://www.beast2.org/).  Every MASTER XML file must therefore begin with
 
 ```xml
 <beast version='2.0' namespace='beast.core.parameter:master.beast'>
@@ -220,4 +219,3 @@ Acknowledgements
 [[images/AWC_logo.png]]
 
 Development of MASTER is generously supported by the [Allan Wilson Centre for Molecular Ecology and Evolution](http://www.allanwilsoncentre.ac.nz/).
-                                          
