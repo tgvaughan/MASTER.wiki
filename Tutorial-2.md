@@ -149,7 +149,7 @@ The `stepSize` attribute determines the time increment that will be used in the 
 
 Combining all of these elements together (including the additional reaction group and output elements omitted for brevity above) yields the following MASTER simulation specification:
 ```xml
-<beast version='2.0' namespace='master.beast:beast.core.parameter'>
+<beast version='2.0' namespace='master:master.model:master.steppers:master.endconditions:master.postprocessors:master.outputs'>
     
   <run spec='EnsembleSummary'
        simulationTime='10'
