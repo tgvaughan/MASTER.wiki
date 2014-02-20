@@ -81,7 +81,7 @@ which tells MASTER that the output should be written in JSON format to the file 
 ## Full input file
 Bringing all of these elements together, we have the final MASTER input file specifying the required calculation:
 ```xml
-<beast version='2.0' namespace='master.beast:beast.core.parameter'>
+<beast version='2.0' namespace='master:master.model:master.steppers:master.endconditions:master.postprocessors:master.outputs'>
     <run spec='Trajectory'
          simulationTime='20'
          verbosity='1'>
