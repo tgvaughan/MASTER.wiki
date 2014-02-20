@@ -10,7 +10,7 @@ The `InheritanceEnsemble` simulation is a trivial extension to the [[Inheritance
          seed="INTEGER"
          verbosity="INTEGER">
 
-      <!-- Inheritance Model -->
+      <!-- Model -->
 
       <!-- Initial State -->
 
@@ -38,7 +38,7 @@ If provided, the values of the `seed` attribute is used to initialize the random
 The `verbosity` attribute determines the amount of descriptive output to send to the screen during the simulation, on a scale of 0-3 where 0 means no output causes a maximum amount of output to be displayed.
 
 The following elements are described in detail on their own pages:
-* [[Inheritance Model|model (Inheritance)]]
+* [[Model|model]]
 * [[Initial State|initialState]]
 * [[Population End conditions|populationEndCondition]]
 * [[Lineage End Conditions|lineageEndCondition]]
