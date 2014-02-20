@@ -168,10 +168,10 @@ This section is the entry point to the wiki pages which describe the details of 
 MASTER inherits its XML format from [BEAST 2](http://www.beast2.org/).  Every MASTER XML file must therefore begin with
 
 ```xml
-<beast version='2.0' namespace='beast.core.parameter:master.beast'>
+<beast version='2.0' namespace='master:master.model:master.steppers:master.endconditions:master.postprocessors:master.outputs'>
 ```
 
-and end with the closing element tag `</beast>`.  This outermost element must contain the following element:
+and end with the closing element tag `</beast>`.  (**Warning: the value of the `namespace` attribute has changed in versions 1.5 and later.**) This outermost element must contain the following element:
 
 ```xml
 <run spec='Trajectory|Ensemble|EnsembleSummary|InheritanceTrajectory|InheritanceEnsemble'>
