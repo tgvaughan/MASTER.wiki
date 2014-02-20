@@ -16,7 +16,7 @@ Due to this ambiguity, it is clear that additional information beyond the given 
 
 To generate an inheritance graph or tree, we make use of the [[InheritanceTrajectory|InheritanceTrajectory specification]] calculation type.  The outer XML elements are:
 ```xml
-<beast version='2.0' namespace='master.beast:beast.core.parameter'>
+<beast version='2.0' namespace='master:master.model:master.steppers:master.endconditions:master.postprocessors:master.outputs'>
   <run spec='InheritanceTrajectory'
        samplePopulationSizes="true">
 
