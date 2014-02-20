@@ -27,23 +27,23 @@ The inheritance trajectory `<run>` element takes similar attributes to that of t
 
 ## Model
 
-The model specification is structurally very similar to that of [[trajectory|Trajectory specification]], [[ensemble|Ensemble specification]] and [[ensemble summary|EnsembleSummary specification]] calculation types.  The primary difference is that the model here must be of type [[InheritanceModel|model (inheritance)]], and the `<reaction>` elements must be of type [[InheritanceReaction|reaction (inheritance)]].
+The model specification is
 ```xml
-<model spec='InheritanceModel' id='model'>
+<model spec='Model' id='model'>
   <population spec='Population' id='S' populationName='S'/>
   <population spec='Population' id='I' populationName='I'/>
   <population spec='Population' id='R' populationName='R'/>
       
-  <reaction spec='InheritanceReaction' reactionName="Infection" rate="0.005">
+  <reaction spec='Reaction' reactionName="Infection" rate="0.005">
     S + I -> 2I
   </reaction>
-  <reaction spec='InheritanceReaction' reactionName="Recovery" rate="0.2">
+  <reaction spec='Reaction' reactionName="Recovery" rate="0.2">
     I -> R
   </reaction>
 </model>
 ```
 
-As discussed above, the reaction scheme on its own does not uniquely identify inheritance relationships between reactants and products.  In the absence of any additional information [[InheritanceReaction|reaction (inheritance)]]s automatically designates the first reactant appearing on the left-hand side of a given reaction as the sole parent of all products of the same population _type_. The same assignment is then completed for the second reactant and so-on, until all reactants are depleted.  Reactants which are not assigned any children are taken as lineage termination points, while products that have no parents will produce new lineages.
+As discussed above, the reaction scheme on its own does not uniquely identify inheritance relationships between reactants and products.  In the absence of any additional information [[Reaction|reaction (inheritance)]]s automatically designate the first reactant appearing on the left-hand side of a given reaction as the sole parent of all products of the same population _type_. The same assignment is then completed for the second reactant and so-on, until all reactants are depleted.  Reactants which are not assigned any children are taken as lineage termination points, while products that have no parents will produce new lineages.
 
 This is the approach which is used in the model specification above.  It causes the infection reaction to result in the termination of a susceptible lineage and a branching of the lineage belonging to the infected reactant individual into the two product infected individuals.  Thus, the above model can be used to simulate a disease transmission tree under the SIR model.
 
@@ -81,19 +81,19 @@ Note that the NEXUS and Newick tree output formats differ in some non-superficia
 
 With these elements combined, we have the following MASTER simulation specification:
 ```xml
-<beast version='2.0' namespace='master.beast:beast.core.parameter'>
+<beast version='2.0' namespace='master:master.model:master.steppers:master.endconditions:master.postprocessors:master.outputs'>
   <run spec='InheritanceTrajectory'
        samplePopulationSizes="true">
 
-    <model spec='InheritanceModel' id='model'>
+    <model spec='Model' id='model'>
       <population spec='Population' id='S' populationName='S'/>
       <population spec='Population' id='I' populationName='I'/>
       <population spec='Population' id='R' populationName='R'/>
       
-      <reaction spec='InheritanceReaction' reactionName="Infection" rate="0.005">
+      <reaction spec='Reaction' reactionName="Infection" rate="0.005">
 	S + I -> 2I
       </reaction>
-      <reaction spec='InheritanceReaction' reactionName="Recovery" rate="0.2">
+      <reaction spec='Reaction' reactionName="Recovery" rate="0.2">
 	I -> R
       </reaction>
     </model>
