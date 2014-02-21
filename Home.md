@@ -141,9 +141,7 @@ as migrations between individual demes to be logically grouped
 together so as to make the model specification more readable.
 
 Just as for populations, it is possible to specify a single named
-_reaction_, although internally it is represented by a reaction group
-containing only that reaction.
-
+_reaction_.
 
 ### Moments and Moment Groups
 
