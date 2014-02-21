@@ -23,7 +23,7 @@ In the case that the population type has only a single population, the square br
 
 One or more optional [[range]] elements can be included within `<reaction>` to specify multiple reactions between individuals in different locations.  This can dramatically simplify the specification of complex reaction networks.
 
-== Inheritance-specific considerations ==
+### Inheritance-specific considerations
 
 For [[InheritanceTrajectory specification|InheritanceTrajectory]] or [[InheritanceEnsemble specification|InheritanceEnsemble]] simulations, there is some additional complexity due to the fact that inheritance relationships between reactants and products need to be specified.  To do this, we use the following augmented form of the reaction specification string:
 
