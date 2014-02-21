@@ -1,13 +1,19 @@
 The `<reaction>` element is defined in the following way:
 
 ```xml
-    <reaction spec='Reaction' reactionName='STRING' rate='DOUBLE'>
+    <reaction spec='Reaction' reactionName='STRING' rate='RATESPEC'>
       <!-- Reaction String -->
       <!-- Optional range elements -->
     </reaction>
 ```
 
-The optional `reactionName` attribute can be used to specify a unique identifying name of the reaction.  The `rate` attribute specifies the rate at which the reaction will occur, per individual reactant configuration.  (If a reaction requiring two individual members of a population of size 10 has a rate of 0.1, the overall _propensity_ of that reaction will be 0.1*10*(10-1)=9 per unit time.)
+The optional `reactionName` attribute can be used to specify a unique identifying name of the reaction.  
+
+The `rate` attribute specifies one or more rates at which the reaction will occur, per individual reactant configuration.  (If a reaction requiring two individual members of a population of size 10 has a rate of 0.1, the overall _propensity_ of that reaction will be 0.1*10*(10-1)=9 per unit time.) The value of this attribute is a RATESPEC which may either be a single double-precision number, or a comma-delimited list of RATE:TIME pairs:
+
+RATE1:TIME1, RATE2:TIME2, RATE3:TIME3, ...
+
+where RATE1 is the rate between times TIME1 and TIME2, RATE2 applies between TIME2 and TIME3 and so-on. The rate is assumed to be zero for the period between time zero (the start of the simulation) and TIME1.  Additionally, one can omit :TIME1 in which case RATE1 is assumed to apply at time zero.
 
 The value of the element contains the "reaction string" which is a human-readable description of the reactant and product individuals involved in the reaction. It is an ASCII representation of a simple chemical reaction, and takes the form
 
