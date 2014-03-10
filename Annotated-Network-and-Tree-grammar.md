@@ -1,4 +1,4 @@
-The following grammar constitutes a precise description of the annotated tree/network format used in the NEXUS files produced by MASTER. This format is largely based on the Nexus extensions made by BEAST and FigTree as described [here](https://code.google.com/p/beast-mcmc/wiki/NexusMetacommentFormat).
+The following grammar constitutes a precise description of the annotated tree/network format used in the NEXUS files produced by MASTER. This format is largely based on the use of the [Nexus meta-comment format](https://code.google.com/p/beast-mcmc/wiki/NexusMetacommentFormat) used by BEAST and FigTree.
 
 In addition, this grammar allows for hybrid nodes as required by the [Extended Newick format](http://dx.doi.org/10.1186/1471-2105-9-532).  Unlike the that specification, however, we explicitly allow for multiple root nodes, which is important for the representation of general inheritance graphs. 
 
