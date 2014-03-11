@@ -17,7 +17,7 @@ The optional `reverseTime` attribute specifies the direction in which the tree i
 
 The optional `discard` attribute specifies exactly how to handle a matching node. The default behaviour is to _keep_ only those leaves that match the criterion, together with all of their ancestral nodes.  This behaviour corresponds to the default value of "false".  Setting this instead to "true" inverts the criterion.
 
-Setting the optional `leavesOnly` attribute to "true" (the default value is "false") causes only leaf nodes to be removed - leaf nodes are not altered.
+Setting the optional `leavesOnly` attribute to "true" (the default value is "false") causes only leaf nodes to be removed - internal nodes are not altered.
 
 Setting the optional `noClean` attribute to "true" (default "false") prevents the filter's default behaviour of removing nodes with a single child and single parent that do not correspond to a change in the lineage's population or population type.
 
