@@ -5,7 +5,7 @@ In addition, this grammar allows for hybrid nodes as required by the [Extended N
 The grammar itself is basically in [EBNF](http://en.wikipedia.org/wiki/Extended_Backus%E2%80%93Naur_Form) but also has regexp-style character sets such as `[0-9]` and `[a-zA-Z]`.  Quotation marks surround terminals, while unquoted commas represent concatenation.
 
 ```
-NETWORK ::= ("[&", TYPE, "]")?, NODE, (",", NODE)* ";"
+NETWORK ::= ("[&", TYPE, "]")?, (NODE, (",", NODE)*)? ";"
 
 TYPE ::= [RU]
 
@@ -29,3 +29,5 @@ STRING ::= [a-zA-Z0-9|*%/.-+]+
 ```
 
 All non-matching whitespace is ignored.
+
+Note that this grammar allows for trees with no nodes.  This is not an accident.  Occasionally a selected post-processing algorithm will remove all of the nodes in a tree.  This can happen, for instance, if the model involves a "sampling" reaction that by chance happens not to fire in a particular simulation.  Filtering out all unsampled leaves and internal nodes not ancestral to sampled leaves will then remove all nodes.  This result a perfectly valid conditioned simulation result, and must be representable in the output format.
