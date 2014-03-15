@@ -29,5 +29,3 @@ STRING ::= [a-zA-Z0-9|*%/.-+]+
 ```
 
 All non-matching whitespace is ignored.
-
-Note that this grammar allows for trees with no nodes.  This is not an accident.  Occasionally a selected post-processing algorithm will remove all of the nodes in a tree.  This can happen, for instance, if the model involves a "sampling" reaction that by chance happens not to fire in a particular simulation.  Filtering out all unsampled leaves and internal nodes not ancestral to sampled leaves will then remove all nodes.  This result a perfectly valid conditioned simulation result, and must be representable in the output format.
