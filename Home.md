@@ -99,24 +99,24 @@ is the probability that the sizes of the populations constituting the
 system are equal to the elements of
 [[eqs/eqs3.png]] at time t, and
 
-![T_k(n)](eqs/eqs4.png)
+[[eqs/eqs4.png]]
 
 is the _propensity_ with which a reaction k occurs.  The variables
-![lambda_k](eqs/eqs5.png), ![q_k](eqs/eqs6.png) and
-![v_k](eqs/eqs7.png) are the reaction rate constant, the reactant
+[[eqs/eqs5.png]], [[eqs/eqs6.png]] and
+[[eqs/eqs7.png]] are the reaction rate constant, the reactant
 vector and the reaction state transition vector.  The rate constant
 fixes the rate at which a reaction contributes to the dynamics *per
 available reactant permutation*.  The reactant vector specifies the
 number of individuals contributing to the reaction from each
 population, and the state transition vector determines the effect that
 a single reaction event will have on the system state: i.e.,
-![np=n+v_k](eqs/eqs8.png) immediately following a reaction of type k.
+[[eqs/eqs8.png]] immediately following a reaction of type k.
 Together, these variables completely specify a reaction.  They can be
 expressed succinctly using the notation of chemical kinetics:
 
-![reaction](eqs/eqs9.png)
+[[eqs/eqs9.png]]
 
-with the understanding that ![v_k=p_k-q_k](eqs/eqs10.png).  This basic
+with the understanding that [[eqs/eqs10.png]].  This basic
 form is used to describe all stochastic models that MASTER handles,
 and the first step in performing such a simulation is always the
 expression of a model in this form.
