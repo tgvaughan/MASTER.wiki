@@ -5,21 +5,33 @@ In this second tutorial we explore some of the more advanced features of the MAS
 3. estimate moments using many independent stochastic realizations, and
 4. set up state-dependent simulation end conditions.
 
-To explore these features, we consider a model involving a number of distinct demes each of which is subject to a stochastic logistic model similar to that used in [[tutorial 1]]:
+To explore these features, we consider a model involving a number of
+distinct demes each of which is subject to a stochastic logistic model
+similar to that used in [[tutorial 1]]:
 
-![birth](http://latex.codecogs.com/gif.latex?X_i%20%5Coverset%7B%5Clambda_i%7D%7B%5Clongrightarrow%7D2X_i)
+[[eqs/eqs19.png]]
 
-![death_nonlinear](http://latex.codecogs.com/gif.latex?2X_i%20%5Coverset%7B%5Cgamma_i%7D%7B%5Clongrightarrow%7D%20X_i)
+[[eqs/eqs20.png]]
 
-![death_linear](http://latex.codecogs.com/gif.latex?X_i%20%5Coverset%7B%5C\eta_i%7D%7B%5Clongrightarrow%7D%200)
+[[eqs/eqs21.png]]
 
-There are two clear differences to the previous model.  Firstly, all reactants and products carry a subscript indicating that they represent individuals belonging to the deme "i".  (The rates also carry this subscript allowing for variation of these rates between demes.)  Secondly, we have included a linear decay reaction describing the non-competitive spontaneous death of individuals within the deme.
+There are two clear differences to the previous model.  Firstly, all
+reactants and products carry a subscript indicating that they
+represent individuals belonging to the deme "i".  (The rates also
+carry this subscript allowing for variation of these rates between
+demes.)  Secondly, we have included a linear decay reaction describing
+the non-competitive spontaneous death of individuals within the deme.
 
-In addition to the within-deme reactions, the model also allows for the movement of individuals between demes i and j via the following stochastic migration process:
+In addition to the within-deme reactions, the model also allows for
+the movement of individuals between demes i and j via the following
+stochastic migration process:
 
-![migration](http://latex.codecogs.com/gif.latex?X_i%20%5Coverset%7Bm_%7Bij%7D%7D%7B%5Clongrightarrow%7DX_j)
+[[eqs/eqs22.png]]
 
-for all ![i not equal to j](http://latex.codecogs.com/gif.latex?%5Cinline%20i%5Cneq%20j). The notation ![m_ij](http://latex.codecogs.com/gif.latex?%5Cinline%20m_%7Bij%7D) is used to indicate that the inter-deme migration rates are in general non-uniform and in particular that each direction may have a distinct rate.
+for all [[eqs/eqs23.png]]. The notation [[eqs/eqs24.png]] is used to
+indicate that the inter-deme migration rates are in general
+non-uniform and in particular that each direction may have a distinct
+rate.
 
 For brevity, we focus here on the special case of 2 demes.  However, the presented XML code should be easily generalizable to more complicated scenarios.
 
@@ -92,11 +104,19 @@ Here we have stated that the calculation of a given trajectory must be stopped i
 
 ## Moments
 
-We come now to what might be considered the crux of this tutorial.  Moment estimation is an important use of stochastic numerical approaches, as it is often only the means and variances of population sizes that give any indication of how well a stochastic model agrees with reality. The central idea of this kind of calculation is that for any reasonable function of the population size(s) ![f(n(t))](http://latex.codecogs.com/gif.latex?%5Cinline%20f%28n%28t%29%29) we can write
+We come now to what might be considered the crux of this tutorial.  Moment estimation is an important use of stochastic numerical approaches, as it is often only the means and variances of population sizes that give any indication of how well a stochastic model agrees with reality. The central idea of this kind of calculation is that for any reasonable function of the population size(s) [[eqs/eqs25.png]] we can write
 
-![momentEst](http://latex.codecogs.com/gif.latex?E%28f%28n%28t%29%29%29%3D%5Clim_%7B%5Cmathcal%7BN%7D%5Crightarrow%5Cinfty%7D%5Cfrac%7B1%7D%7B%5Cmathcal%7BN%7D%7D%5Csum_%7Bl%3D1%7D%5E%7B%5Cmathcal%7BN%7D%7Df%28n%5E%7B%28l%29%7D%28t%29%29)
+[[eqs/eqs26.png]]
 
-where ![nl](http://latex.codecogs.com/gif.latex?%5Cinline%20n%5E%7B%28l%29%7D%28t%29) is the population size at time t obtained from stochastic realization l.  Of course, this equation is only exact in the infinite trajectory limit.  However, the utility of the Monte Carlo approach lies in the fact in many cases of interest the difference between an estimate computed using a finite number of trajectories and the true value decreases monotonically as the number of trajectories used increases.  Thus, we can obtain numerical results to any required precision using only a finite number of stochastic realizations.
+where [[eqs/eqs27.png]] is the population size at time t obtained from
+stochastic realization l.  Of course, this equation is only exact in
+the infinite trajectory limit.  However, the utility of the Monte
+Carlo approach lies in the fact in many cases of interest the
+difference between an estimate computed using a finite number of
+trajectories and the true value decreases monotonically as the number
+of trajectories used increases.  Thus, we can obtain numerical results
+to any required precision using only a finite number of stochastic
+realizations.
 
 The most obvious moments to estimate are the expected deme population sizes.  We specify that these moments should be estimated in our calculation by including the following element somewhere within the `<run>` element.
 ```xml
@@ -111,7 +131,11 @@ The most obvious moments to estimate are the expected deme population sizes.  We
 ```
 The `momentGroupName` attribute is important, as it is used to name the results of the estimation in the output file.  Each `<moment>` element includes one or more `<factor>` elements which are tied to individual populations.  The sizes of all populations specified within a `<moment>` element are multiplied together before being averaged across trajectories.  Here we have two individual moments specified, each composed of only a single population size factor.
 
-Additionally, we may be interested in statistical correlations between the population sizes in different demes.  In order to calculate this, we need to record an estimate of the moment ![n1n2](http://latex.codecogs.com/gif.latex?%5Cinline%20E%28n_1%28t%29n_2%28t%29%29).  We can do this by including the following `<moment>` element on its own following the previous `<momentGroup>` element:
+Additionally, we may be interested in statistical correlations between
+the population sizes in different demes.  In order to calculate this,
+we need to record an estimate of the moment [[eqs/eqs28.png]].  We can
+do this by including the following `<moment>` element on its own
+following the previous `<momentGroup>` element:
 ```xml
 <moment spec='Moment' momentName='X1X2'>
   <factor spec='Population' type="@X" location="0"/>
@@ -285,7 +309,7 @@ This produces the figure shown below.  The asymmetry between the quasi-steady st
 
 We now use the "X1X2" moment estimate to graph the development of the relative covariance between the stochastic fluctuations in the two demes.  We define this as
 
-![relative covariance](http://latex.codecogs.com/gif.latex?%5Ctext%7BCov%7D_%7B%5Ctext%7Brel%7D%7D%28N_1%2CN_2%29%3D%5Cfrac%7BE%28N_1N_2%29%7D%7BE%28N_1%29E%28N_2%29%7D)
+[[eqs/eqs29.png]]
 
 so that values less than 1 indicate anti-correlation, values greater than 1 indicate positive correlation and values close to or equal to 1 indicate no correlation.  The following R command produces the required visualization:
 ```r
