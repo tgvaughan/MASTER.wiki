@@ -91,13 +91,13 @@ a fixed number of stochastic birth/death processes or "reactions".
 
 The CME itself takes the form
 
-![CME](eqs/eqs1.png)
+[[eqs/eqs1.png]]
 
 where
-![P(n,t)](eqs/eqs2.png)
+[[eqs/eqs2.png]]
 is the probability that the sizes of the populations constituting the
 system are equal to the elements of
-![n](images/home/eqs3.png) at time t, and
+[[eqs/eqs3.png]] at time t, and
 
 ![T_k(n)](eqs/eqs4.png)
 
