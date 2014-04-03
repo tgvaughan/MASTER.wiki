@@ -24,7 +24,7 @@ We thus expect the population size of the stochastic model to stabilize near the
 We will now piece together a MASTER input file describing the model and other information needed to generate the simulated population size history.  Firstly, we open a blank text file in a text editor.  We then enter the following XML element which serves to (a) notify the program that this is a valid input file and (b) specify the locations of the BEAST plugins constituting MASTER.  (This element must exist in every MASTER input file.)
 
 ```xml
-<beast version='2.0' namespace='master:master.model:master.steppers:master.endconditions:master.postprocessors:master.outputs'>
+<beast version='2.0' namespace='master:master.model:master.steppers:master.conditions:master.postprocessors:master.outputs'>
 </beast>
 ```
 
@@ -81,7 +81,7 @@ which tells MASTER that the output should be written in JSON format to the file 
 ## Full input file
 Bringing all of these elements together, we have the final MASTER input file specifying the required calculation:
 ```xml
-<beast version='2.0' namespace='master:master.model:master.steppers:master.endconditions:master.postprocessors:master.outputs'>
+<beast version='2.0' namespace='master:master.model:master.steppers:master.conditions:master.postprocessors:master.outputs'>
     <run spec='Trajectory'
          simulationTime='20'
          verbosity='1'>
