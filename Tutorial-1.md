@@ -9,15 +9,23 @@ Specifically, the stochastic model we will simulate under involves a population
 of individuals of a single type X evolving under the continuous time birth-death
 process described by the following pair of reactions:
 
-![birth](http://latex.codecogs.com/gif.latex?X%20%5Coverset%7B%5Clambda%7D%7B%5Clongrightarrow%7D%202X)
+[[eqs/eqs11.png]]
 
-![death](http://latex.codecogs.com/gif.latex?2X%20%5Coverset%7B%5Cgamma%7D%7B%5Clongrightarrow%7D%20X)
+[[eqs/eqs12.png]]
 
-The first may describe asexual reproduction of an individual and occurs at an average rate ![lambda](http://latex.codecogs.com/gif.latex?%5Cinline%20%5Clambda) while the second describes a non-linear death process as may be expected to occur as a result of resource competition and which occurs at the average rate ![gamma](http://latex.codecogs.com/gif.latex?%5Cinline%20%5Cgamma).  The model is so-named because in the large population size limit, the expected population size n(t) obeys the logistic growth equation:
+The first may describe asexual reproduction of an individual and
+occurs at an average rate [[eqs/eqs13.png]] while the second describes
+a non-linear death process as may be expected to occur as a result of
+resource competition and which occurs at the average rate
+[[eqs/eqs14.png]].  The model is so-named because in the large
+population size limit, the expected population size n(t) obeys the
+logistic growth equation:
 
-![deterministic](http://latex.codecogs.com/gif.latex?%5Cfrac%7Bdn%28t%29%7D%7Bdt%7D%20%3D%20%5Clambda%20n%28t%29%5Cleft%281-%5Cfrac%7Bn%28t%29%7D%7B%5Clambda/%5Cgamma%7D%20%5Cright%20%29)
+[[eqs/eqs15.png]]
 
-We thus expect the population size of the stochastic model to stabilize near the deterministic carrying capacity ![n_c=lambda/gamma](http://latex.codecogs.com/gif.latex?%5Cinline%20n_c%3D%5Clambda/%5Cgamma) for any initial population size >= 1.
+We thus expect the population size of the stochastic model to
+stabilize near the deterministic carrying capacity [[eqs/eqs16.png]]
+for any initial population size >= 1.
 
 # Input file specification
 
@@ -58,7 +66,18 @@ the `<model>` element takes the form
 </model>
 ```
 
-This [[model]] contains two distinct element types.  Firstly, the [[population]] element is used to indicate that the model includes an unstructured population named "X".  (The value of the `id` attribute is distinct from this name and is used to refer to this particular population element from elsewhere in the XML file.)  Secondly, the [[reaction]] elements specify the individual birth and death processes in the model in a very similar form to that given in the reactions at the start of this page.  Each of these processes/reactions are given an appropriate name and rate via the `reactionName` and `rate` attributes.  In this case we have chosen rates ![lambda=1](http://latex.codecogs.com/gif.latex?%5Cinline%20%5Clambda%3D1) and ![gamma=0.01](http://latex.codecogs.com/gif.latex?%5Cinline%20%5Cgamma%3D0.01), corresponding to a carrying capacity of 100 in the deterministic limit.
+This [[model]] contains two distinct element types.  Firstly, the
+[[population]] element is used to indicate that the model includes an
+unstructured population named "X".  (The value of the `id` attribute
+is distinct from this name and is used to refer to this particular
+population element from elsewhere in the XML file.)  Secondly, the
+[[reaction]] elements specify the individual birth and death processes
+in the model in a very similar form to that given in the reactions at
+the start of this page.  Each of these processes/reactions are given
+an appropriate name and rate via the `reactionName` and `rate`
+attributes.  In this case we have chosen rates [[eqs/eqs17.png]] and
+[[eqs/eqs18.png]], corresponding to a carrying capacity of 100 in the
+deterministic limit.
 
 ## Initial conditions
 An equally important ingredient in specifying the details of the simulation is the initial condition, specified via the [[initialState]] element.  For simple population-level stochastic simulations such as this, initial state specification equates simply to specifying the initial size of the constituent populations.  These sizes are given by adding [[populationSize]] elements as necessary.  In the case of the stochastic logistic model we only need one of these elements:
