@@ -1,26 +1,61 @@
-In this tutorial we delve into some of the more advanced aspects of inheritance tree generation including explicit inheritance relationship specification and time-reversed tree building.  We do this by showing how MASTER can be used to simulate trees under the well-known structured coalescent model.
+In this tutorial we delve into some of the more advanced aspects of
+inheritance tree generation including explicit inheritance
+relationship specification and time-reversed tree building.  We do
+this by showing how MASTER can be used to simulate trees under the
+well-known structured coalescent model.
 
-An extension of Kingman's coalescent, the structured coalescent gives the probability density of phylogenetic trees conditional on the number, location and time of the sampled lineage tips.  Trees can be drawn from this probability distribution via a backward-time continuous time Markov process.
+An extension of Kingman's coalescent, the structured coalescent gives
+the probability density of phylogenetic trees conditional on the
+number, location and time of the sampled lineage tips.  Trees can be
+drawn from this probability distribution via a backward-time
+continuous time Markov process.
 
-We set this up by considering a structured population of surviving lineages, with members of an individual lineage within deme i labeled ![L_i](http://latex.codecogs.com/gif.latex?%5Cinline%20L_i).  The reverse-time Markov process involves a pair of reactions. The first describes a coalescent process between two lineages in the same deme:
+We set this up by considering a structured population of surviving
+lineages, with members of an individual lineage within deme i labeled
+[[eqs/eqs34.png]].  The reverse-time Markov process involves a pair of
+reactions. The first describes a coalescent process between two
+lineages in the same deme:
 
-![Coalescence](http://latex.codecogs.com/gif.latex?2L_i%20%5Coverset%7B%5Cchi_i%7D%7B%5Clongrightarrow%7DL_i)
+[[eqs/eqs35.png]].
 
-The coalescent rate ![chi_i](http://latex.codecogs.com/gif.latex?%5Cinline%20%5Cchi_i) is inversely proportional to the total number of individuals (not lineages) contained in that deme and is assumed here to be constant.  The second reaction describes a backward-time migration event where a lineage in deme i moves to deme j.
+The coalescent rate [[eqs/eqs36.png]] is inversely proportional to the
+total number of individuals (not lineages) contained in that deme and
+is assumed here to be constant.  The second reaction describes a
+backward-time migration event where a lineage in deme i moves to deme
+j.
 
-![Migration](http://latex.codecogs.com/gif.latex?L_i%20%5Coverset%7Bm_%7Bij%7D%7D%7B%5Clongrightarrow%7D%20L_j)
+[[eqs/eqs37.png]]
 
-The backward-time migration rate ![m_ij](http://latex.codecogs.com/gif.latex?%5Cinline%20m_%7Bij%7D) is directly related to the forward-time migration rate between these two demes.
+The backward-time migration rate [[eqs/eqs38.png]] is directly related
+to the forward-time migration rate between these two demes.
 
 # Input file
 
-The MASTER specification of this model is almost identical from a structural standpoint to that in the [[previous tutorial|tutorial 3]]. We use exactly the same `<run>` element, for instance.  The major differences lie in the specification of the model itself and the way in which the output is generated.
+The MASTER specification of this model is almost identical from a
+structural standpoint to that in the [[previous tutorial|tutorial
+3]]. We use exactly the same `<run>` element, for instance.  The major
+differences lie in the specification of the model itself and the way
+in which the output is generated.
 
 ## Model
 
-The Markovian process which simulates the tree operates in reverse time.  This means that the tree is built starting at the leaves and finishing at the root.  A slight complication arises because MASTER's default assignment of parent/child relationships between reactants and products only generates tree-like structures in the forward-time direction - from root to tips.  Thus, this default assignment will not work here.
+The Markovian process which simulates the tree operates in reverse
+time.  This means that the tree is built starting at the leaves and
+finishing at the root.  A slight complication arises because MASTER's
+default assignment of parent/child relationships between reactants and
+products only generates tree-like structures in the forward-time
+direction - from root to tips.  Thus, this default assignment will not
+work here.
 
-To get around this, we must explicitly specify which reactant is a parent of which child.  This is done by appending strings of the form ":ID" where ID is an integer to each of the reactants and products in the reaction descriptor.  Reactants and products having the same ID are assumed to have a parent/child relationship.  In the coalescent process (the first reaction above), we achieve the desired relationship easily by appending ":1" to all population specifiers in each of the reactions.  This has the effect of ensuring MASTER knows that the product lineage is the "child" of _both_ reactant lineages.
+To get around this, we must explicitly specify which reactant is a
+parent of which child.  This is done by appending strings of the form
+":ID" where ID is an integer to each of the reactants and products in
+the reaction descriptor.  Reactants and products having the same ID
+are assumed to have a parent/child relationship.  In the coalescent
+process (the first reaction above), we achieve the desired
+relationship easily by appending ":1" to all population specifiers in
+each of the reactions.  This has the effect of ensuring MASTER knows
+that the product lineage is the "child" of _both_ reactant lineages.
 ```xml
 <reactionGroup spec='ReactionGroup' reactionGroupName='Coalescence'>
     <reaction spec='Reaction' rate="1.0">
@@ -31,7 +66,9 @@ To get around this, we must explicitly specify which reactant is a parent of whi
     </reaction>
 </reactionGroup>
 ```
-No explicit inheritance relationship needs to be specified for the migration reactions, as the default assignment (individuals with like types share a lineage) produces the desired relationship in that case.
+No explicit inheritance relationship needs to be specified for the
+migration reactions, as the default assignment (individuals with like
+types share a lineage) produces the desired relationship in that case.
 
 ## Initial state
 
