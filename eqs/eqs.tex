@@ -1,0 +1,70 @@
+\documentclass{article}
+
+% Equations for MASTER wiki.
+% Render using dvipng -D 120
+
+\usepackage[active,tightpage]{preview}
+\usepackage{amsmath}
+\setlength{\parindent}{0em}
+
+\begin{document}
+
+% Home.md
+
+\begin{preview}
+\begin{equation*}
+\frac{\partial}{\partial
+  t}P(\vec{n},t)=\sum_k\left[T_k(\vec{n}-\vec{v}_k)P(\vec{n}-\vec{v}_k)
+  - T_k(\vec n)P(\vec{n},t) \right ]
+\end{equation*}
+\end{preview}
+
+\begin{preview}$P(\vec{n},t)$\end{preview}
+\begin{preview} $\vec{n}$ \end{preview}
+\begin{preview}\begin{equation*}T_k(\vec{n})=\lambda_k\prod_i\frac{n_{i,k}!}{(n_{i,k}-q_{i,k})!}\end{equation*} \end{preview}
+\begin{preview} $\lambda_k$ \end{preview}
+\begin{preview} $\vec{q}_k$ \end{preview}
+\begin{preview} $\vec{v}_k$ \end{preview}
+\begin{preview} $\vec{n}' = \vec{n} + \vec{v_k}$ \end{preview}
+\begin{preview} \begin{equation*}\sum_i q_{i,k}X_i \overset{\lambda_k}{\longrightarrow}\sum_jp_{j,k}X_j\end{equation*} \end{preview}
+\begin{preview} $\vec{v}_k = \vec{p}_k - \vec{q}_k$ \end{preview}
+
+% Tutorial 1
+
+\begin{preview} \begin{equation*}X \overset{\lambda}{\longrightarrow} 2X \end{equation*} \end{preview}
+\begin{preview} \begin{equation*}2X \overset{\gamma}{\longrightarrow} X \end{equation*} \end{preview}
+\begin{preview} $\lambda$ \end{preview}
+\begin{preview} $\gamma$ \end{preview}
+\begin{preview} \begin{equation*}\frac{dn(t)}{dt} = \lambda n(t)\left(1-\frac{n(t)}{\lambda/\gamma} \right )\end{equation*} \end{preview}
+\begin{preview} $n_c=\lambda/\gamma$ \end{preview}
+\begin{preview} $\lambda=1$ \end{preview}
+\begin{preview} $\gamma=0.01$ \end{preview}
+
+% Tutorial 2
+
+\begin{preview} \begin{equation*}X_i  \overset{\lambda_i}{\longrightarrow}2X_i \end{equation*} \end{preview}
+\begin{preview} \begin{equation*}2X_i \overset{\gamma_i}{\longrightarrow} X_i \end{equation*} \end{preview}
+\begin{preview} \begin{equation*}X_i \overset{\eta_i}{\longrightarrow} 0\end{equation*} \end{preview}
+\begin{preview} \begin{equation*}X_i \overset{m_{ij}}{\longrightarrow}X_j \end{equation*}\end{preview}
+\begin{preview} $i\neq j$ \end{preview}
+\begin{preview} $m_{ij}$ \end{preview}
+\begin{preview} $f(n(t))$ \end{preview}
+\begin{preview} \begin{equation*} E(f(n(t)))=\lim_{\mathcal{N}\rightarrow\infty}\frac{1}{\mathcal{N}}\sum_{l=1}^{\mathcal{N}}f(n^{(l)}(t))\end{equation*} \end{preview}
+\begin{preview} $n^{(l)}(t)$ \end{preview}
+\begin{preview} $E(n_1(t)n_2(t))$ \end{preview}
+\begin{preview} \begin{equation*}
+    \text{Cov}_{\text{rel}}(N_1,N_2)=\frac{E(N_1N_2)}{E(N_1)E(N_2)} \end{equation*}\end{preview}
+
+% Tutorial 3
+
+\begin{preview} $\beta$ \end{preview}
+\begin{preview} \begin{equation*} S + I \overset{\beta}{\longrightarrow} 2I \end{equation*}\end{preview}
+\begin{preview} $\gamma$ \end{preview}
+\begin{preview} \begin{equation*} I \overset{\gamma}{\longrightarrow} R \end{equation*}\end{preview}
+\begin{preview} $L_i$ \end{preview}
+\begin{preview} \begin{equation*} 2L_i \overset{\chi_i}{\longrightarrow}L_i \end{equation*}\end{preview}
+\begin{preview} $\chi_i$ \end{preview}
+\begin{preview} \begin{equation*} L_i \overset{m_{ij}}{\longrightarrow} L_j \end{equation*}\end{preview}
+\begin{preview} $m_{ij}$ \end{preview}
+
+\end{document}

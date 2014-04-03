@@ -16,7 +16,7 @@ lineages, with members of an individual lineage within deme i labeled
 reactions. The first describes a coalescent process between two
 lineages in the same deme:
 
-[[eqs/eqs35.png]].
+[[eqs/eqs35.png]]
 
 The coalescent rate [[eqs/eqs36.png]] is inversely proportional to the
 total number of individuals (not lineages) contained in that deme and
