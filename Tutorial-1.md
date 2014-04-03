@@ -25,7 +25,7 @@ logistic growth equation:
 
 We thus expect the population size of the stochastic model to
 stabilize near the deterministic carrying capacity [[eqs/eqs16.png]]
-for any initial population size >= 1.
+for any initial population size n(t) >= 1.
 
 # Input file specification
 
