@@ -33,7 +33,7 @@ about the type of calculation to be run.  In our case, we desire a single simula
 [[trajectory|Trajectory specification]] with a fixed length of 20 days.  The XML thus becomes:
 
 ```xml
-<beast version='2.0' namespace='master:master.model:master.steppers:master.endconditions:master.postprocessors:master.outputs'>
+<beast version='2.0' namespace='master:master.model:master.steppers:master.conditions:master.postprocessors:master.outputs'>
     <run spec='Trajectory'
          simulationTime='20'>
 
