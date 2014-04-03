@@ -31,7 +31,7 @@ One or more optional [[range]] elements can be included within `<reaction>` to s
 
 ### Inheritance-specific considerations
 
-For [[InheritanceTrajectory specification|InheritanceTrajectory]] or [[InheritanceEnsemble specification|InheritanceEnsemble]] simulations, there is some additional complexity due to the fact that inheritance relationships between reactants and products need to be specified.  To do this, we use the following augmented form of the reaction specification string:
+For [[InheritanceTrajectory|InheritanceTrajectory specification]] or [[InheritanceEnsemble|InheritanceEnsemble specification]] simulations, there is some additional complexity due to the fact that inheritance relationships between reactants and products need to be specified.  To do this, we use the following augmented form of the reaction specification string:
 
 REACTANT:ID [ + REACTANT:ID [ + ... ] ] -> PRODUCT:ID [ + PRODUCT:ID [ + ... ] ]
 
