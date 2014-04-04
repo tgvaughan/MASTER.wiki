@@ -1,6 +1,6 @@
 This wiki constitutes the primary documentation available for the
 MASTER stochastic simulation system, which can be obtained from the
-project webpage at http://tgvaughan.github.com/MASTER.
+project webpage at http://compevol.github.com/MASTER.
 
 Introduction
 ============
