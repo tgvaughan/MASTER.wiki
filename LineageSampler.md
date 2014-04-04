@@ -6,10 +6,22 @@ This is an [[inheritancePostProcessor]] which truncates all lineages at a partic
         samplingTime="DOUBLE"
         reverseTime="BOOLEAN"
         markAnnotation="STRING"
-        noClean="BOOLEAN" />
-```
+        noClean="BOOLEAN">
 
-The `nSamples` and `samplingTime` attributes are required and specify the number of samples to draw and the time at which the samples are to occur.  Note that if fewer than `nSamples` lineages exist at the chosen time, all available lineages will be chosen.
+      <!-- zero or more populationSize elements -->
+
+    </inheritancePostProcessor>
+```
+Either `nSamples` OR one or more [[populationSize]] elements are required. Specifying `nSamples`
+causes a maximum of that many lineages to be sampled.  Using [[populationSize]] elements instead
+causes the number of samples specified by those elements to be drawn from those particular
+populations.  In both cases, the actual number drawn may be smaller than the specified number if
+the number of available lineages is smaller than that number.
+
+The optional `samplingTime` attribute specifies a time at which the graph will be truncated,
+creating new leaf nodes at the points where extant lineages cross that time.  The samples are
+then drawn from these nodes only.  If this attribute is omitted, leaves are sampled from from
+the whole graph.
 
 The optional `reverseTime` attribute (default value "false") specifies the time direction in which the graph is to be read, defining which nodes are ancestral to the others.
 
