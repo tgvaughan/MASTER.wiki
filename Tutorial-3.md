@@ -42,7 +42,7 @@ To generate an inheritance graph or tree, we make use of the
 [[InheritanceTrajectory|InheritanceTrajectory specification]]
 calculation type.  The outer XML elements are:
 ```xml
-<beast version='2.0' namespace='master:master.model:master.steppers:master.endconditions:master.postprocessors:master.outputs'>
+<beast version='2.0' namespace='master:master.model:master.steppers:master.conditions:master.postprocessors:master.outputs'>
   <run spec='InheritanceTrajectory'
        samplePopulationSizes="true">
 
@@ -125,7 +125,7 @@ Note that the NEXUS and Newick tree output formats differ in some non-superficia
 
 With these elements combined, we have the following MASTER simulation specification:
 ```xml
-<beast version='2.0' namespace='master:master.model:master.steppers:master.endconditions:master.postprocessors:master.outputs'>
+<beast version='2.0' namespace='master:master.model:master.steppers:master.conditions:master.postprocessors:master.outputs'>
   <run spec='InheritanceTrajectory'
        samplePopulationSizes="true">
 
