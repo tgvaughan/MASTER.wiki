@@ -106,7 +106,7 @@ In this instance we use only the NEXUS output writer.  An important addition is 
 
 The following is the completed XML input file, including the migration reactions omitted from the above description.
 ```xml
-<beast version='2.0' namespace='master:master.model:master.steppers:master.endconditions:master.postprocessors:master.outputs'>
+<beast version='2.0' namespace='master:master.model:master.steppers:master.conditions:master.postprocessors:master.outputs'>
     <run spec='InheritanceTrajectory'
          verbosity='2'>
         
