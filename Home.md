@@ -228,6 +228,13 @@ The tutorials below introduce the major features of MASTER.  This should be the 
 * [[Tutorial 4]]: Structured coalescent trees.  _(Explicit inheritance
   relationship specification, reverse-time output.)_
 
+Citing MASTER
+=============
+
+If you use MASTER as part of research that leads to a publication, we ask that you cite the following article:
+
+T. G. Vaughan and A. J. Drummond, "A Stochastic Simulator of Birth–Death Master Equations with Application to Phylodynamics", Mol. Biol. Evol. 30(6):1480, 2013. ([link](http://dx.doi.org/10.1093/molbev/mst057))
+
 Acknowledgements
 ================
 
