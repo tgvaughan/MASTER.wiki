@@ -197,7 +197,9 @@ and end with the closing element tag `</beast>`.  (**Warning: the value of the `
 The value of the attribute `spec` determines which type of simulation
 to run. There are currently 5 distinct simulation types.  While the
 overall format of the simulation specification is very similar for
-each type, there are differences.  The links below are to pages describing the details of the specification format for each simulation type.
+each type, there are differences.  The links below are to pages
+describing the details of the specification format for each simulation
+type.
 
 1. [[Trajectory specification]] - single population size simulations
 2. [[Ensemble specification]] - multiple population size simulations
@@ -208,6 +210,10 @@ including (not limited to) inheritance graph generation
 5. [[InheritanceEnsemble specification]] - multiple inheritance graph
 simulations
 
+In addition, MASTER can be used to initialise BEAST tree objects,
+which can then be used as the basis for simulating alignments or
+simply for initialising MCMC runs.  This is accomplished using the
+special [[BeastTreeFromMaster]] simulation type.
 
 Tutorials
 =========
