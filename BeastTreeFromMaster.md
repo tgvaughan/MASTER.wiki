@@ -1,5 +1,9 @@
 A `BeastTreeFromMaster` simulation is identical in almost every way to
-an `InheritanceTrajectory` simulation.  The main difference is that
+an `InheritanceTrajectory` simulation. For an example of its use, see
+[BeastTreeFromMasterExample.xml](https://github.com/CompEvol/MASTER/blob/master/examples/BeastTreeFromMasterExample.xml)
+in the `examples/` directory.
+
+The main difference is that
 this type is specifically designed to initialise BEAST Tree objects.
 It is defined using the following element:
 
