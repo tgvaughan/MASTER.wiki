@@ -64,7 +64,8 @@ involving constants and/or population names.  For example, a simple
 MASTER model with population X might use
 `popSizeExpression="X"`. Alternatively, a more complicated model
 involving populations S and I might use
-`popSizeExpression="I/(2*0.00075*S)"`.
+`popSizeExpression="I/(2*0.00075*S)"`. Structured populations are also
+supported via the same square bracket notation used elsewhere.
 
 The required `origin` attribute specifies how time in the trajectory
 simulation relates to times measured as an age before the most recently
