@@ -39,7 +39,7 @@ It is defined using the following element:
     </tree>
 ```
 
-Note that unlike every other simulation type, the element which has
+Note that unlike standard simulation types, the element which has
 `BeastTreeFromMaster` as its `spec` attribute is not named `<run>`.
 Instead, the name of the element depends on its context within the
 BEAST 2 XML file.  The `BeastTreeFromMaster` object can be used

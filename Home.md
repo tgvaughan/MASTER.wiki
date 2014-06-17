@@ -210,10 +210,14 @@ including (not limited to) inheritance graph generation
 5. [[InheritanceEnsemble specification]] - multiple inheritance graph
 simulations
 
-In addition, MASTER can be used to initialise BEAST tree objects,
-which can then be used as the basis for simulating alignments or
-simply for initialising MCMC runs.  This is accomplished using the
-special [[BeastTreeFromMaster]] simulation type.
+Beyond these principal calculation types, there are two additional types that are of use when
+combining MASTER simulations with other BEAST analyses:
+
+1. [[BeastTreeFromMaster]] can be used to initialise BEAST tree
+objects, which can then be used as the basis for simulating alignments
+or simply for initialising MCMC runs.
+2. [[PopulationFunctionFromMaster]] allows MASTER trajectories to be
+used as part of BEAST's coalescent framework.
 
 Tutorials
 =========
