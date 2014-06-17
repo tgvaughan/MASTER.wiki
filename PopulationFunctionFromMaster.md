@@ -3,7 +3,9 @@ specification|Trajectory]] simulation to be used to initialise a BEAST
 PopulationFunction object.  Such objects are used in BEAST to compute
 coalescent tree probability densities.
 
-For a usage example, see PopulationFunctionFromMasterExample.xml in the `examples/` directory.
+For a usage example, see
+[PopulationFunctionFromMasterExample.xml](https://github.com/CompEvol/MASTER/blob/master/examples/PopulationFunctionFromMasterExample.xml)
+in the `examples/` directory.
 
 
 ```xml
