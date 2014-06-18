@@ -14,6 +14,7 @@ It is defined using the following element:
          nSamples="INTEGER"
          sampleAtNodesOnly="BOOLEAN"
          seed="INTEGER"
+         recordTrajLogP="BOOLEAN"
          verbosity="INTEGER"
          reverseTime="BOOLEAN"
          collapseSingletons="BOOLEAN">
@@ -61,6 +62,14 @@ are created in the inheritance graph.
 If provided, the values of the `seed` attribute is used to initialize
 the random number generator.  If this is absent, a different seed is
 selected every time the simulation is run.
+
+The optional `recordTrajLogP` attribute is used to tell MASTER to
+compute the probability density of the simulated population size
+trajectory. These densities will be approximate if an approximate
+stochastic integration [[stepper]] is used.  Furthermore, be aware
+that these are _trajectory_ densities rather than inheritance graph
+densities.  The resulting density is recorded in any JSON [[output]]
+element.  The default value of this attribute is "false".
 
 The `verbosity` attribute determines the amount of descriptive output
 to send to the screen during the simulation, on a scale of 0-3 where 0
