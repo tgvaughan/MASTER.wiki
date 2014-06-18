@@ -27,7 +27,7 @@ The `nSamples` attribute sets a fixed number of evenly spaced population size sa
 
 If provided, the values of the `seed` attribute is used to initialize the random number generator.  If this is absent, a different seed is selected every time the simulation is run.
 
-The optional `recordTrajLogP` attribute is used to tell MASTER to compute the probability density of the simulated trajectory. (Note that these densities will be approximate if an approximate stochastic integration [[stepper]] is used.  The resulting density is recorded in any JSON [[output]] element.  The default value of this attribute is "false".
+The optional `recordTrajLogP` attribute is used to tell MASTER to compute the probability density of the simulated trajectory. (Note that these densities will be approximate if an approximate stochastic integration [[stepper]] is used.  The resulting density is recorded in the file produced by any JSON [[output]] element.  The default value of this attribute is "false".
 
 The `verbosity` attribute determines the amount of descriptive output to send to the screen during the simulation, on a scale of 0-3 where 0 means no output causes a maximum amount of output to be displayed.
 

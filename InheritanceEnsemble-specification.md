@@ -8,6 +8,7 @@ The `InheritanceEnsemble` simulation is a trivial extension to the [[Inheritance
          nSamples="INTEGER"
          sampleAtNodesOnly="BOOLEAN"
          seed="INTEGER"
+         recordTrajLogP="BOOLEAN"
          verbosity="INTEGER">
 
       <!-- Model -->
@@ -36,6 +37,8 @@ The `simulationTime` attribute specifies the length of time the simulation is ru
 The `samplePopulationSizes` attribute determines whether population sizes will be recorded along with inheritance information.  If set to true, the `nSamples` attribute sets a fixed number of evenly spaced times at which population size samples will be recorded.  If `nSamples` is left undefined, population sizes are sampled following every simulated reaction - unless `sampleAtNodesOnly` is set to "true", in which case population sizes are sampled only when new nodes are created in the inheritance graph.
 
 If provided, the values of the `seed` attribute is used to initialize the random number generator.  If this is absent, a different seed is selected every time the simulation is run.
+
+The optional `recordTrajLogP` attribute is used to tell MASTER to compute the probability density of each simulated population size trajectory. These densities will be approximate if an approximate stochastic integration [[stepper]] is used.  Furthermore, be aware that these are _trajectory_ densities rather than inheritance graph densities.  The resulting density is recorded in any JSON [[output]] element.  The default value of this attribute is "false".
 
 The `verbosity` attribute determines the amount of descriptive output to send to the screen during the simulation, on a scale of 0-3 where 0 means no output causes a maximum amount of output to be displayed.
 
