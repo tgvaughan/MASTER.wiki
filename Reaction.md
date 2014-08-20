@@ -27,7 +27,7 @@ where TYPE is the unique name given to the population type and `[loc]` is the sp
 
 In the case that the population type has only a single population, the square brackets can be omitted.  Also, if two or more members of a population exists on the same side of the `->`, they can be collapsed together by prefixing the population type name with an integer representing the number of times that the individual occurs.  Finally, if no individuals are present on one side of the `->`, the place-holder `0` must be used there instead.  For example, a linear decay process could be represented by the reaction `X -> 0`.
 
-One or more optional [[range]] elements can be included within `<reaction>` to specify multiple reactions between individuals in different locations.  This can dramatically simplify the specification of complex reaction networks.
+One or more optional [[iteration]] elements can be included within `<reaction>` to specify multiple reactions between individuals in different locations.  This can dramatically simplify the specification of complex reaction networks.
 
 ### Inheritance-specific considerations
 
