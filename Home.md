@@ -21,9 +21,9 @@ specified in a human-readable XML syntax and can be performed using a
 variety of simulation algorithms.  The results of simulations are stored
 in highly portable JSON, Newick and NEXUS formats.
 
-MASTER is an add-on to the [BEAST 2](http://www.beast2.org) open
-source phylogenetic inference package.  For ease of use, however, it
-is currently distributed in a stand-alone form.
+MASTER is fundamentally a "package" for the [BEAST 2](http://www.beast2.org)
+open source phylogenetic inference package.  For ease of use, however, it is
+also distributed in a stand-alone form.
 
 Should I use MASTER?
 --------------------
