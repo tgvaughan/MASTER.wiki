@@ -3,7 +3,7 @@ The `<reaction>` element is defined in the following way:
 ```xml
     <reaction spec='Reaction' reactionName='STRING' rate='RATESPEC'>
       <!-- Reaction String -->
-      <!-- Optional range elements -->
+      <!-- Optional iteration element -->
     </reaction>
 ```
 
