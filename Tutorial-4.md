@@ -32,8 +32,7 @@ to the forward-time migration rate between these two demes.
 # Input file
 
 The MASTER specification of this model is almost identical from a
-structural standpoint to that in the [[previous tutorial|tutorial
-3]]. We use exactly the same `<run>` element, for instance.  The major
+structural standpoint to that in the [[previous tutorial|Tutorial 3]]. We use exactly the same `<run>` element, for instance.  The major
 differences lie in the specification of the model itself and the way
 in which the output is generated.
 
