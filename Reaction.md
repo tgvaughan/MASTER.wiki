@@ -3,7 +3,8 @@ The `<reaction>` element is defined in the following way:
 ```xml
     <reaction spec='Reaction' reactionName='STRING' rate='RATESPEC'>
       <!-- Reaction String -->
-      <!-- Optional iteration element -->
+      <!-- Optional Predicate -->
+      <!-- Optional RateMultiplier -->
     </reaction>
 ```
 
@@ -27,7 +28,7 @@ where TYPE is the unique name given to the population type and `[loc]` is the sp
 
 In the case that the population type has only a single population, the square brackets can be omitted.  Also, if two or more members of a population exists on the same side of the `->`, they can be collapsed together by prefixing the population type name with an integer representing the number of times that the individual occurs.  Finally, if no individuals are present on one side of the `->`, the place-holder `0` must be used there instead.  For example, a linear decay process could be represented by the reaction `X -> 0`.
 
-An optional [[iteration]] element can be included within `<reaction>` to specify multiple reactions between individuals in different locations.  This can dramatically simplify the specification of complex reaction networks.
+The optional `<predicate>` and `<rateMultiplier>` elements are discussed below in the section "Specifying multiple reactions".
 
 ### Inheritance-specific considerations
 
@@ -55,3 +56,77 @@ If the `:ID`s are omitted from the individual specifiers, the following "greedy"
 4. End.
 
 If included, the `:ID`s have no effect on non-inheritance simulations.
+
+### Specifying multiple reactions
+
+Occasionally it is necessary to specify a large number of reactions between
+identical reagent `PopulationType`s but which differ with respect to the actual
+populations involved.  A simple example is a model which describes migration between all pairs of 3 locations (islands).
+The reaction-based description MASTER employs requires enumerating 6 distinct reactions:
+
+    X[0] -> X[1]
+    X[0] -> X[2]
+    X[1] -> X[0]
+    X[1] -> X[2]
+    X[2] -> X[0]
+    X[2] -> X[1]
+
+If instead we had 5 islands, we would need to specify 20 reactions.  At 10
+islands, we'd need 90.  Specifying these reactions would quickly become
+tedious, especially as each would need its own `<reaction>` element!
+
+To avoid this tedium, MASTER allows you to replace location vector indices with
+named variables such as "i" or "var".  When encountered in a reaction
+specification, these variables are allowed to range over all of the values
+allowed by the population type definitions.  Thus, the following single line:
+
+    X[i] -> X[j]
+
+produces reactions for every combination of `i` and `j` allowed for the
+population type `X`.
+
+#### Predicates
+
+While use of these index variables dramatically shortens the description of
+some models, it is insufficient on its own as it often produces reactions that
+are not wanted.  In the migration example above, for instance, the use of
+variables `i` and `j` produces meaningless reactions such as
+
+    X[0] -> X[0]
+
+which do not occur in the desired migration model.
+
+To address this, one or more `<predicate>` elements can be included in the
+`<reaction>` element body.  These elements allow users to specify an expression
+that must evaluate to true for the reaction to be included in the model. The
+reaction is included only if *all* predicate expressions evaluate to true.
+
+For example, the following reaction element uses a predicate to avoid the meaningless "X[i] -> X[i]" migrations:
+```xml
+    <reaction spec="Reaction" reactionName="migration" rate="1.0">
+        X[i] -> X[j]
+        <predicate spec="Predicate" value="i != j"/>
+    </reaction>
+```
+
+#### Reaction rate multipliers
+
+When specifying multiple reactions in this way, it is often desirable to allow
+the reaction rate to be a function of the exact locations involved.  This can
+be accomplished through the use of a `<rateMultiplier>` element, which allows
+the user to provide an expression involving index variables.  This expression
+is evaulated for each reaction produced by the reaction string and the result
+is multiplied by the value of the `reactionRate` attribute to produce a rate
+specific to that reaction.
+
+For instance, suppose we want the migrations to vary inversely with the absolute
+difference between `i` and `j`.  The following reaction element uses a
+`<rateMultiplier>` element to accomplish this:
+
+```xml
+    <reaction spec="Reaction" reactionName="migration" rate="1.0">
+        X[i] -> X[j]
+        <predicate spec="Predicate" value="i != j"/>
+        <rateMultiplier spec="RateMultiplier" value="1/abs(i-j)"/>
+    </reaction>
+```
