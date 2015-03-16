@@ -42,13 +42,25 @@ Equality operators such as `==` return 1.0 if the equality holds or 0.0 if the
 equality does not. (If the operands are vectors, the comparison is done in an
 element-by-element way and the result is a vector of 1.0s and 0.0s.)
 
-The boolean expression "exp1 && exp2" evaluates to 0.0 if one or both of the
+The Boolean expression "exp1 && exp2" evaluates to 0.0 if one or both of the
 operands evaluate to 0.0 and evaluates to 1.0 otherwise.  The expression "exp1
 || exp2" evaluates to 0.0 only if both operands evaluate to "0.0".
 
 The conditional expression "cond ? exp1 : exp2" evaluates to exp1 if "cond"
-evaluates to something other than 0.0 and evaulates to exp2 otherwise.
+evaluates to something other than 0.0 and evaluates to exp2 otherwise.
 
-All operators are left associative, with the exeption of the exponentiation
+All operators are left associative, with the exception of the exponentiation
 binary operator and the the if-then-else ternary operator which are right
 associative.
+
+Both C-style multi-line comments
+```java
+      /* comment
+         comment */
+```
+and C++-style single-line comments
+```java
+      // comment until end of line
+```
+
+are supported.
