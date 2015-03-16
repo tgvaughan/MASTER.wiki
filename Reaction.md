@@ -10,7 +10,7 @@ The `<reaction>` element is defined in the following way:
 
 The optional `reactionName` attribute can be used to specify a unique identifying name of the reaction.  
 
-The `rate` attribute specifies one or more rates at which the reaction will occur, per individual reactant configuration.  (If a reaction requiring two individual members of a population of size 10 has a rate of 0.1, the overall _propensity_ of that reaction will be 0.1*10*(10-1)=9 per unit time.) The value of this attribute is a RATESPEC which may either be a single double-precision number, or a comma-delimited list of RATE:TIME pairs:
+The `rate` attribute specifies one or more rates at which the reaction will occur, per individual reactant configuration.  (If a reaction requiring two individual members of a population of size 10 has a rate of 0.1, the overall _propensity_ of that reaction will be `0.1*10*(10-1)=9` per unit time.) The value of this attribute is a RATESPEC which may either be a single double-precision number, or a comma-delimited list of RATE:TIME pairs:
 
 RATE1:TIME1, RATE2:TIME2, RATE3:TIME3, ...
 
