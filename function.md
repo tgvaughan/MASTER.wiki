@@ -1,4 +1,4 @@
-The `<function>` element allows users to define named functions that can be used inside of [[Reaction#rateMultiplier]] and [[predicate]] expressions.  It has the following structure:
+The `<function>` element allows users to define named functions that can be used inside of [[rateMultiplier|Reaction#reaction-rate-multipliers]] and [[predicate]] expressions.  It has the following structure:
 
 ```xml
     <function spec='Function' id="STRING" params="STRING STRING ... STRING">
