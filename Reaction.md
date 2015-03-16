@@ -135,7 +135,7 @@ difference between `i` and `j`.  The following reaction element uses a
 
 #### User-defined functions
 
-Certain expressions may appear multiple times in predicates or reaction rate
+Certain [[expressions|MASTER-expression-syntax]] may appear multiple times in predicates or reaction rate
 multipliers.  To further simplify the specification of the model, MASTER allows
 users to define named functions of zero or more variables by adding
 [[function]] elements to the model.
