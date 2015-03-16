@@ -3,20 +3,20 @@ simple arithmetic expressions following the syntax described on this page.  The
 syntax is essentially C/Java-like and adheres to the following grammar:
 
 ```
-EXPR ::= "(" EXPR ")"                                            # Bracketed
-       |   "{" EXPR ("," EXPR)* "}"                              # Array
-       |   ID "(" EXPR ("," EXPR)* ")"                           # Function
-       |   ("exp"|"log"|"sqrt"|"sum"|"theta"|"abs") "(" EXPR ")" # UnaryOp
-       |   "-" EXPR                                              # Negation
-       |   EXPR "!"                                              # Factorial
-       |   EXPR "^" EXPR                                         # Exponentiation
-       |   EXPR ("*"|"/"|"%") EXPR                               # MulDiv
-       |   EXPR ("+"|"-") EXPR                                   # AddSub
-       |   EXPR ("=="|"!="|"<"|">"|"<="|">=") EXPR               # Equality
-       |   EXPR ("&&"|"||") EXPR                                 # BooleanOp
-       |   EXPR "?" EXPR ":" EXPR                                # IfThenElse
-       |   ID ("[" EXPR "]")?                                    # Variable
-       |   NNFLOAT | NNINT                                       # Number
+EXPR ::= "(" EXPR ")"                                           # Bracketed
+       |  "{" EXPR ("," EXPR)* "}"                              # Array
+       |  ID "(" EXPR ("," EXPR)* ")"                           # Function
+       |  ("exp"|"log"|"sqrt"|"sum"|"theta"|"abs") "(" EXPR ")" # UnaryOp
+       |  "-" EXPR                                              # Negation
+       |  EXPR "!"                                              # Factorial
+       |  EXPR "^" EXPR                                         # Exponentiation
+       |  EXPR ("*"|"/"|"%") EXPR                               # MulDiv
+       |  EXPR ("+"|"-") EXPR                                   # AddSub
+       |  EXPR ("=="|"!="|"<"|">"|"<="|">=") EXPR               # Equality
+       |  EXPR ("&&"|"||") EXPR                                 # BooleanOp
+       |  EXPR "?" EXPR ":" EXPR                                # IfThenElse
+       |  ID ("[" EXPR "]")?                                    # Variable
+       |  NNFLOAT | NNINT                                       # Number
 
 NNINT : "0" | NZD D* ;
 NNFLOAT : NNINT ("." D*) ([eE] "-"? D+)? ;
