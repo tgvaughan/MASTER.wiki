@@ -238,6 +238,8 @@ The tutorials below introduce the major features of MASTER.  This should be the 
 * [[Tutorial 4]]: Structured coalescent trees.  _(Explicit inheritance
   relationship specification, reverse-time output.)_
 
+* [[Tutorial 5]]: One-dimensional random walk. _(Location index variables, predicates, rate multipliers, functions.)_ INCOMPLETE
+
 Citing MASTER
 =============
 
