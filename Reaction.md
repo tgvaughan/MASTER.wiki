@@ -97,7 +97,7 @@ variables `i` and `j` produces meaningless reactions such as
 which do not occur in the desired migration model.
 
 To address this, one or more `<predicate>` elements can be included in the
-`<reaction>` element body.  These elements allow users to specify an expression
+`<reaction>` element body.  These elements allow users to specify an [[expression|MASTER-expression-syntax]]
 that must evaluate to true for the reaction to be included in the model. The
 reaction is included only if *all* predicate expressions evaluate to true.
 
@@ -109,12 +109,14 @@ For example, the following reaction element uses a predicate to avoid the meanin
     </reaction>
 ```
 
+Refer to the [[MASTER expression syntax]] page for details on how to construct valid expressions.
+
 #### Reaction rate multipliers
 
 When specifying multiple reactions in this way, it is often desirable to allow
 the reaction rate to be a function of the exact locations involved.  This can
 be accomplished through the use of a `<rateMultiplier>` element, which allows
-the user to provide an expression involving index variables.  This expression
+the user to provide an [[expression|MASTER-expression-syntax]] involving index variables.  This expression
 is evaulated for each reaction produced by the reaction string and the result
 is multiplied by the value of the `reactionRate` attribute to produce a rate
 specific to that reaction.
