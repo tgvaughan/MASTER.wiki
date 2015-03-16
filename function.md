@@ -32,5 +32,5 @@ Inside of a [[rateMultiplier|Reaction#reaction-rate-multiplier]] or
 using the notation "myFunc(E1,E2)" where E1 and E2 are constants, variables or
 any other valid expressions.
 
-Note that functions cannot currently be invoked within function definitions,
+Note that functions can be invoked within function definitions,
 either recursively or non-recursively.
