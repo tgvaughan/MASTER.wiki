@@ -130,3 +130,10 @@ difference between `i` and `j`.  The following reaction element uses a
         <rateMultiplier spec="RateMultiplier" value="1/abs(i-j)"/>
     </reaction>
 ```
+
+#### User-defined functions
+
+Certain expressions may appear multiple times in predicates or reaction rate
+multipliers.  To further simplify the specification of the model, MASTER allows
+users to define named functions of zero or more variables by adding
+[[function]] elements to the model.
