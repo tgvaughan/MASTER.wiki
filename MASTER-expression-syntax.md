@@ -5,17 +5,18 @@ syntax is essentially C/Java-like and adheres to the following grammar:
 ```
 EXPR ::= "(" EXPR ")"                                           # Bracketed
        |  "{" EXPR ("," EXPR)* "}"                              # Array
+       |  EXPR '[' EXPR ']'                                     # Array subscripting
        |  ID "(" EXPR ("," EXPR)* ")"                           # Function
-       |  ("exp"|"log"|"sqrt"|"sum"|"theta"|"abs") "(" EXPR ")" # UnaryOp
+       |  ("exp"|"log"|"sqrt"|"sum"|"theta"|"abs") "(" EXPR ")" # Unary Op
        |  "-" EXPR                                              # Negation
        |  EXPR "!"                                              # Factorial
        |  EXPR "^" EXPR                                         # Exponentiation
-       |  EXPR ("*"|"/"|"%") EXPR                               # MulDiv
-       |  EXPR ("+"|"-") EXPR                                   # AddSub
+       |  EXPR ("*"|"/"|"%") EXPR                               # Mul/div/mod
+       |  EXPR ("+"|"-") EXPR                                   # Add/sub
        |  EXPR ("=="|"!="|"<"|">"|"<="|">=") EXPR               # Equality
        |  EXPR ("&&"|"||") EXPR                                 # BooleanOp
        |  EXPR "?" EXPR ":" EXPR                                # IfThenElse
-       |  ID ("[" EXPR "]")?                                    # Variable
+       |  ID                                                    # Variable
        |  NNFLOAT | NNINT                                       # Number
 
 NNINT : "0" | NZD D* ;
