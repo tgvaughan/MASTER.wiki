@@ -51,7 +51,7 @@ The conditional expression "cond ? exp1 : exp2" evaluates to exp1 if "cond"
 evaluates to something other than 0.0 and evaluates to exp2 otherwise.
 
 All operators are left associative, with the exception of the exponentiation
-binary operator and the the if-then-else ternary operator which are right
+binary operator and the if-then-else ternary operator which are right
 associative.
 
 Both C-style multi-line comments
