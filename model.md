@@ -12,4 +12,4 @@ Firstly, the model consists of elements defining the population types constituti
 
 Secondly, the model consists of elements defining the reactions under which the system state will evolve.  These reactions may be grouped into logical [[reactionGroup]] elements, or specified individually using [[reaction]] elements.
 
-Finally, the model may contain zero or more [[function]] elements which allow for user-defined functions to be specified for use in [[reactionRate]] or [[predicate]] expressions.
+Finally, the model may contain zero or more [[function]] elements which allow for user-defined functions to be specified for use in [[rateMultiplier|Reaction#reaction-rate-multipliers]] or [[predicate|Reaction#predicates]] expressions.
