@@ -1,4 +1,4 @@
-The [[predicates|Reaction#predicates]], [[rateMultipliers|Reaction#reaction-rate-multipliers]] and [[function]] elements contain
+The [[predicate|Reaction#predicates]], [[rateMultiplier|Reaction#reaction-rate-multipliers]] and [[function]] elements contain
 simple arithmetic expressions following the syntax described on this page.  The
 syntax is essentially C/Java-like and adheres to the following grammar:
 
