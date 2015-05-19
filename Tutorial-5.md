@@ -14,3 +14,39 @@ for [[eqs/eqs42.png]] and
 [[eqs/eqs43.png]]
 
 for [[eqs/eqs44.png]].
+
+Thus, the random walk model requires the specification of [[eqs/eqs45.png]]
+individual reactions.  Using only what we've learned in previous tutorials,
+constructing a MASTER XML describing this model quickly becomes tiresome even
+when  [[eqs/eqs39.png]] is small.  For instance, the following describes a
+random walk model with [[eqs/eqs39.png]]=5:
+
+```xml
+<model spec='Model'>
+<populationType spec='PopulationType' typeName="X" dim="5"/>
+<reaction spec='Reaction' rate="1.0">
+    X[0] -> X[1]
+</reaction>
+<reaction spec='Reaction' rate="1.0">
+    X[1] -> X[2]
+</reaction>
+<reaction spec='Reaction' rate="1.0">
+    X[2] -> X[3]
+</reaction>
+<reaction spec='Reaction' rate="1.0">
+    X[3] -> X[4]
+</reaction>
+<reaction spec='Reaction' rate="1.0">
+    X[1] -> X[0]
+</reaction>
+<reaction spec='Reaction' rate="1.0">
+    X[2] -> X[1]
+</reaction>
+<reaction spec='Reaction' rate="1.0">
+    X[3] -> X[2]
+</reaction>
+<reaction spec='Reaction' rate="1.0">
+    X[4] -> X[3]
+</reaction>
+</model>
+```
