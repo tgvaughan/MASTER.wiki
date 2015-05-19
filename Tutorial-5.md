@@ -18,8 +18,8 @@ for [[eqs/eqs44.png]].
 Thus, the random walk model requires the specification of [[eqs/eqs45.png]]
 individual reactions.  Using only what we've learned in previous tutorials,
 constructing a MASTER XML describing this model quickly becomes tiresome even
-when  [[eqs/eqs39.png]] is small.  For instance, the following describes a
-random walk model with [[eqs/eqs39.png]]=5:
+when  [[eqs/eqs40.png]] is small.  For instance, the following describes a
+random walk model with [[eqs/eqs40.png]]=5:
 
 ```xml
 <model spec='Model'>
