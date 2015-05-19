@@ -75,8 +75,8 @@ The model specification is
 
 As discussed above, the reaction scheme on its own does not uniquely
 identify inheritance relationships between reactants and products.  In
-the absence of any additional information [[Reaction|reaction
-(inheritance)]]s automatically designate the first reactant appearing
+the absence of any additional information, [[reaction|Reaction]]s
+automatically designate the first reactant appearing
 on the left-hand side of a given reaction as the sole parent of all
 products of the same population _type_. The same assignment is then
 completed for the second reactant and so-on, until all reactants are
