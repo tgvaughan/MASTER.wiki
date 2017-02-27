@@ -19,6 +19,3 @@ If set to "true", the optional `exact` attribute specifies that the number of le
 If `exact` is "false", the `exceedCondition` attribute specifies whether the condition is greater or equal to ("true") or less than or equal to ("false").  Default is "true".
 
 If one or more [[population]] elements are specified, the condition is placed only on leaves belonging to those populations.
-
-Note that the number of times a simulation is restarted due to failing this condition may be set using the `maxPostSimConditionRejects`
-attribute of [[InheritanceTrajectory|InheritanceTrajectory-specification]] or [[InheritanceEnsemble|InheritanceEnsemble-specification]].

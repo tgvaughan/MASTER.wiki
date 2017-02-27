@@ -8,7 +8,7 @@ An `InheritanceTrajectory` simulation is similar to a `Trajectory` simulation, b
          sampleAtNodesOnly="BOOLEAN"
          seed="INTEGER"
          recordTrajLogP="BOOLEAN"
-         maxPostSimConditionRejects="INTEGER"
+         maxConditionRejects="INTEGER"
          verbosity="INTEGER">
 
       <!-- Model -->
@@ -38,8 +38,7 @@ If provided, the values of the `seed` attribute is used to initialize the random
 
 The optional `recordTrajLogP` attribute is used to tell MASTER to compute the probability density of the simulated population size trajectory. These densities will be approximate if an approximate stochastic integration [[stepper]] is used.  Furthermore, be aware that these are _trajectory_ densities rather than inheritance graph densities.  The resulting density is recorded in any JSON [[output]] element.  The default value of this attribute is "false".
 
-The optional `maxPostSimConditionRejects` attribute is used to set a limit on the number of times the simulation can be
-restarted due to failing a leaf-count post-simulation condition.  Additional failures cause MASTER to abort.
+The optional `maxConditionRejects` attribute is used to set a limit on the number of times the simulation can be restarted due a rejection condition (either a post-simulation condition or a simulation end condition).  Additional rejections cause MASTER to abort.
 
 The `verbosity` attribute determines the amount of descriptive output to send to the screen during the simulation, on a scale of 0-3 where 0 means no output and 3 causes a maximum amount of output to be displayed.
 
