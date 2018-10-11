@@ -3,11 +3,14 @@ Like the [[populationEndCondition]], `<lineageEndCondition>` elements specify a 
 ```xml
     <lineageEndCondition spec='LineageEndCondition'
                          nLineages="INTEGER"
+                         alsoGreaterThan="BOOLEAN"
                          isRejection="BOOLEAN">
-      <!-- Optional <population> element -->
+      <!-- Zero or more <population> elements -->
     </lineageEndCondition>
 ```
 
 The `nLineages` attribute specifies the number of extant lineages that must coexist in the simulation for the end condition to be met.  Note that there is no provision for end conditions being met when the number of lineages is greater or less than this threshold.  The `isRejection` element determines whether meeting this end condition will result in rejection or truncation of the trajectory.
 
-If specified, the optional `<population>` element in the body of `<lineageEndCondtion>` determines that only those lineages currently existing in individuals belonging to that population are included in the end condition check.
+Setting the optional `alsoGreaterThan` attribute to "true" causes the condition to be met also when the number of lineages exceeds the value of `nLineages`.  (The default value of `alsoGreaterThan` is "false".)
+
+If specified, only those lineages currently existing in individuals belonging to the populations identified by the `<population>` elements are included in the end condition check.
