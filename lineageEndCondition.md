@@ -14,3 +14,15 @@ The `nLineages` attribute specifies the number of extant lineages that must coex
 Setting the optional `alsoGreaterThan` attribute to "true" causes the condition to be met also when the number of lineages exceeds the value of `nLineages`.  (The default value of `alsoGreaterThan` is "false".)
 
 If specified, only those lineages currently existing in individuals belonging to the populations identified by the `<population>` elements are included in the end condition check.
+
+## CompositeLineageEndCondition
+
+A number of `<lineageEndCondition>` elements can be grouped together using `CompositeLineageEndCondition` in the following way:
+```xml
+<lineageEndCondition spec='CompositeLineageEndCondition'
+                     andMode="BOOLEAN">
+      <!-- One or more <lineageEndCondition> elements -->
+</lineageEndCondition>
+```
+
+If true, the `andMode` attribute causes the composite end condition to be met only if ALL of the constituent end conditions are met. If false, the composite condition is met if ANY of the constituent conditions are met.  The default value for this attribute is "true" (i.e. ALL must match).
