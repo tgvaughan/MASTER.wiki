@@ -3,8 +3,8 @@ The `<population>` element (or other elements with the `spec="Population"` attri
 ```xml
     <population spec='Population'
                 populationName='STRING'
-                location='INTEGER [INTEGER [ ... ] ]'>
-                type='@popTypeID'
+                location='INTEGER [INTEGER [ ... ] ]'
+                type='@popTypeID'>
     </population>
 ```
 
